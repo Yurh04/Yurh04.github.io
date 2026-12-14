@@ -1,54 +1,121 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thoughts | Jack Yu</title>
-  <link rel="stylesheet" href="../css/style.css" />
-</head>
-<body data-title-key="title.thoughts">
-  <header class="topbar">
-    <div class="inner">
-      <div class="logo" data-i18n="thoughts.logo">Jack Yu / Thoughts</div>
-      <div class="topbar-actions">
-        <nav class="nav">
-          <a href="../" data-i18n="common.nav.home">Home</a>
-          <a href="../about/" data-i18n="common.nav.about">About</a>
-          <a href="../favorites/" data-i18n="common.nav.favorites">Favorites</a>
-          <a class="is-active" href="../devlog/" data-i18n="common.nav.thoughts">Thoughts</a>
-          <a href="../football/" data-i18n="common.nav.football">Football</a>
-          <a href="../travel/" data-i18n="common.nav.travel">Travel</a>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thoughts | Jack Yu</title>
+    <meta
+      name="description"
+      content="Development notes on Veymos, ClipStack, SpacePilot and computer vision."
+    />
+    <link rel="icon" href="../assets/peak.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body data-title-key="title.thoughts">
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../"><img src="../assets/peak.svg" alt="" />Jack Yu</a>
+        <nav id="navigation">
+          <a href="../" data-i18n="common.nav.home">Home</a
+          ><a href="../about/" data-i18n="common.nav.about">About</a
+          ><a href="../devlog/" aria-current="page" data-i18n="common.nav.thoughts">Thoughts</a
+          ><a href="../football/" data-i18n="common.nav.football">Football</a
+          ><a href="../travel/" data-i18n="common.nav.travel">Travel</a
+          ><a href="../favorites/" data-i18n="common.nav.favorites">Favorites</a>
         </nav>
         <button class="lang-toggle" type="button" aria-label="Switch language">
-          <span class="lang-toggle-text">中文</span>
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <ellipse cx="12" cy="12" rx="4" ry="10" />
+            <path d="M2 12h20" /></svg
+          ><span class="lang-toggle-text">中文</span>
+        </button>
+        <button
+          class="menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Menu"
+          data-i18n-aria-label="common.menu"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 7h18M3 17h18" />
+          </svg>
         </button>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main class="container">
-    <section class="glass" data-reveal>
-      <h1 class="hero-title" data-i18n="thoughts.hero.title">Thoughts</h1>
-      <p class="hero-subtitle" data-i18n="thoughts.hero.subtitle">Short notes on ML, autonomy, and systems.</p>
-      <div class="timeline">
-        <div class="timeline-item">
-          <h4><span class="timeline-date">2026.02</span><span data-i18n="thoughts.item1.title">Data-centric autonomy</span></h4>
-          <p data-i18n="thoughts.item1.body">Exploring how clean labeling and curriculum design can accelerate perception performance.</p>
+    <main class="container">
+      <section class="glass">
+        <h1 class="hero-title" data-i18n="thoughts.hero.title">Thoughts</h1>
+        <p class="hero-subtitle" data-i18n="thoughts.hero.subtitle">
+          Notes from building an AI football platform, Mac apps and a computer vision project.
+        </p>
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="timeline-date">Veymos</div>
+            <h2 data-i18n="thoughts.item1.title">What should a football assistant remember?</h2>
+            <p data-i18n="thoughts.item1.body">
+              If I ask “When do we play next?”, a Madrid fan knows who “we” means. Working on Veymos with my
+              teammates taught me to separate a lasting preference from a passing question. I support Real
+              Madrid, but asking about Barcelona once shouldn’t change that. And kick-off times need a fresh
+              fixture lookup every time.
+            </p>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-date"><a href="https://github.com/Yurh04/clipstack">ClipStack ↗</a></div>
+            <h2 data-i18n="thoughts.item2.title">Why should a click wait for a second click?</h2>
+            <p data-i18n="thoughts.item2.body">
+              In my Mac clipboard app, clicking a history item could take over 350 ms to register. The gesture
+              recognizer was waiting for a possible double-click. I let the first click act immediately and
+              check the system double-click interval on the second. Preview still works, and copying feels
+              instant.
+            </p>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-date"><a href="https://github.com/Yurh04/SpacePilot">SpacePilot ↗</a></div>
+            <h2 data-i18n="thoughts.item3.title">What would it cost to get those gigabytes back?</h2>
+            <p data-i18n="thoughts.item3.body">
+              An AI app’s storage can include conversations, logs, plugins and caches. A single total tells me
+              almost nothing about what I can remove. In SpacePilot I split them out, show the exact paths and
+              check each file again before moving it to the Trash.
+            </p>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-date"><a href="https://github.com/Yurh04/detect_driver">YOLOv8 ↗</a></div>
+            <h2 data-i18n="thoughts.item4.title">A detection is only one frame</h2>
+            <p data-i18n="thoughts.item4.body">
+              My driver monitoring project runs YOLOv8n on uploaded videos and live camera feeds. A phone
+              detected in ten consecutive frames might be a single action. When I look at the report, I want
+              to know how long the action lasted and whether the detector lost it halfway through.
+            </p>
+          </article>
         </div>
-        <div class="timeline-item">
-          <h4><span class="timeline-date">2026.01</span><span data-i18n="thoughts.item2.title">Efficiency first</span></h4>
-          <p data-i18n="thoughts.item2.body">Reducing training cost with mixed-precision pipelines and smarter data sampling.</p>
-        </div>
-        <div class="timeline-item">
-          <h4><span class="timeline-date">2025.12</span><span data-i18n="thoughts.item3.title">Product-minded ML</span></h4>
-          <p data-i18n="thoughts.item3.body">Aligning model metrics with real-world driving KPIs for measurable impact.</p>
-        </div>
-      </div>
-    </section>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>© Jack Yu</span><a href="mailto:yrhrealmadrid@163.com">yrhrealmadrid@163.com</a>
+    </footer>
 
-    <div class="footer"><span data-i18n="common.footer.back">Back to</span> <a href="../" data-i18n="common.footer.home">Home</a></div>
-  </main>
-
-  <script src="../js/main.js"></script>
-</body>
+    <script src="../js/main.js"></script>
+  </body>
 </html>

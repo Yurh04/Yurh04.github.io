@@ -4,35 +4,70 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Football | Jack Yu</title>
+    <meta name="description" content="Real Madrid fixtures, results and matchday notes." />
+    <link rel="icon" href="../assets/peak.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../css/style.css" />
   </head>
   <body data-title-key="title.football">
-    <header class="topbar">
-      <div class="inner">
-        <div class="logo" data-i18n="football.logo">Jack Yu / Football</div>
-        <div class="topbar-actions">
-          <nav class="nav">
-            <a href="../" data-i18n="common.nav.home">Home</a>
-            <a href="../about/" data-i18n="common.nav.about">About</a>
-            <a href="../favorites/" data-i18n="common.nav.favorites">Favorites</a>
-            <a href="../devlog/" data-i18n="common.nav.thoughts">Thoughts</a>
-            <a class="is-active" href="../football/" data-i18n="common.nav.football">Football</a>
-            <a href="../travel/" data-i18n="common.nav.travel">Travel</a>
-          </nav>
-          <button class="lang-toggle" type="button" aria-label="Switch language">
-            <span class="lang-toggle-text">中文</span>
-          </button>
-        </div>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../"><img src="../assets/peak.svg" alt="" />Jack Yu</a>
+        <nav id="navigation">
+          <a href="../" data-i18n="common.nav.home">Home</a
+          ><a href="../about/" data-i18n="common.nav.about">About</a
+          ><a href="../devlog/" data-i18n="common.nav.thoughts">Thoughts</a
+          ><a href="../football/" aria-current="page" data-i18n="common.nav.football">Football</a
+          ><a href="../travel/" data-i18n="common.nav.travel">Travel</a
+          ><a href="../favorites/" data-i18n="common.nav.favorites">Favorites</a>
+        </nav>
+        <button class="lang-toggle" type="button" aria-label="Switch language">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <ellipse cx="12" cy="12" rx="4" ry="10" />
+            <path d="M2 12h20" /></svg
+          ><span class="lang-toggle-text">中文</span>
+        </button>
+        <button
+          class="menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Menu"
+          data-i18n-aria-label="common.menu"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 7h18M3 17h18" />
+          </svg>
+        </button>
       </div>
     </header>
 
     <main class="container">
-      <section class="glass football-hero" data-reveal>
+      <section class="glass football-hero">
         <div>
           <h1 data-i18n="football.hero.title">Hala Madrid</h1>
           <p data-i18n="football.hero.body">
-            I’m a die-hard Madridista. This page collects the latest Real Madrid updates, fixtures, and match headlines,
-            plus a few personal notes.
+            I’m a die-hard Madridista. This page collects the latest Real Madrid updates, fixtures, and match
+            headlines, plus a few personal notes.
           </p>
           <div style="margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap">
             <span class="football-badge" data-i18n="football.hero.badge1">Real Madrid · Since 1902</span>
@@ -45,109 +80,21 @@
             src="https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg"
             alt="Real Madrid crest"
           />
-          <div class="football-banner" style="margin-top: 16px">
-            <img
-              src="https://commons.wikimedia.org/wiki/Special:FilePath/Estadio_Santiago_Bernab%C3%A9u_Madrid.jpg"
-              alt="Santiago Bernabeu"
-              loading="lazy"
-            />
+          <div class="football-banner">
+            <img src="../assets/web/ronaldo-madrid.webp" alt="Cristiano Ronaldo" />
           </div>
         </div>
       </section>
 
-      <section class="section glass" data-reveal>
-        <h2 class="section-title"><span></span><span data-i18n="football.news.title">Latest News</span></h2>
-        <p style="color: var(--muted); line-height: 1.7" data-i18n="football.news.desc">
-          Latest verified updates as of <strong>2026-03-29</strong>. This feed is refreshed from public match and fixture
-          sources for Real Madrid's most recent results plus the next key dates.
-        </p>
-        <div class="news-grid">
-          <article class="news-card">
-            <img
-              src="https://commons.wikimedia.org/wiki/Special:FilePath/Estadio_Santiago_Bernab%C3%A9u_Madrid.jpg"
-              alt="Santiago Bernabeu"
-              loading="lazy"
-            />
-            <div class="content">
-              <div class="meta">
-                <span>2026-03-22</span>
-                <span>ESPN</span>
-              </div>
-              <a
-                href="https://www.espn.com/soccer/match/_/gameId/748433/atletico-madrid-real-madrid"
-                target="_blank"
-                rel="noreferrer"
-                data-i18n="football.news.item1.title"
-              >
-                Madrid derby final: Real Madrid 3-2 Atletico (LaLiga)
-              </a>
-              <p style="color: var(--muted)" data-i18n="football.news.item1.body">
-                ESPN match center confirms Madrid won 3-2 at the Bernabeu in a key league clash before the April run-in.
-              </p>
-            </div>
-          </article>
-
-          <article class="news-card">
-            <img
-              src="https://commons.wikimedia.org/wiki/Special:FilePath/Ciudad_Real_Madrid.jpg"
-              alt="Ciudad Real Madrid"
-              loading="lazy"
-            />
-            <div class="content">
-              <div class="meta">
-                <span>2026-03-17</span>
-                <span>ESPN</span>
-              </div>
-              <a
-                href="https://www.espn.com/soccer/match/_/gameId/401862647/real-madrid-manchester-city"
-                target="_blank"
-                rel="noreferrer"
-                data-i18n="football.news.item2.title"
-              >
-                UEFA UCL result: Man City 1-2 Real Madrid (agg 1-5)
-              </a>
-              <p style="color: var(--muted)" data-i18n="football.news.item2.body">
-                ESPN match report lists Madrid's 2-1 away win at the Etihad, sealing qualification with a 5-1 aggregate score.
-              </p>
-            </div>
-          </article>
-
-          <article class="news-card">
-            <img
-              src="https://commons.wikimedia.org/wiki/Special:FilePath/Estadio_Santiago_Bernab%C3%A9u_Madrid.jpg"
-              alt="Santiago Bernabeu"
-              loading="lazy"
-            />
-            <div class="content">
-              <div class="meta">
-                <span>2026-04-04</span>
-                <span>ESPN Fixtures</span>
-              </div>
-              <a
-                href="https://www.espn.com/soccer/team/fixtures/_/id/86/real-madrid"
-                target="_blank"
-                rel="noreferrer"
-                data-i18n="football.news.item3.title"
-              >
-                Upcoming fixtures: Mallorca vs Real Madrid (Apr 4), then Bayern (Apr 7)
-              </a>
-              <p style="color: var(--muted)" data-i18n="football.news.item3.body">
-                ESPN fixtures list Mallorca away on April 4, 2026, followed by the UCL quarterfinal first leg vs Bayern on April 7.
-              </p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="section glass" data-reveal>
-        <h2 class="section-title"><span></span><span data-i18n="football.standings.title">La Liga Standings</span></h2>
+      <section class="section glass">
+        <h2 class="section-title"><span data-i18n="football.standings.title">La Liga Standings</span></h2>
         <div class="standings-panel" id="standings-panel">
           <p class="match-loading" data-i18n="football.loading.standings">Loading standings...</p>
         </div>
       </section>
 
-      <section class="section glass" data-reveal>
-        <h2 class="section-title"><span></span><span data-i18n="football.center.title">Match Center</span></h2>
+      <section class="section glass">
+        <h2 class="section-title"><span data-i18n="football.center.title">Match Center</span></h2>
         <p style="color: var(--muted); line-height: 1.7" data-i18n="football.center.desc">
           Live from public football data: next fixture plus recent Real Madrid results.
         </p>
@@ -178,27 +125,92 @@
             </div>
             <p class="match-source">
               <span data-i18n="football.label.dataSource">Data source:</span>
-              <a
-                href="https://www.thesportsdb.com/"
-                target="_blank"
-                rel="noreferrer"
-                >TheSportsDB</a
-              >
+              <a href="https://www.thesportsdb.com/" target="_blank" rel="noreferrer">TheSportsDB</a>
             </p>
           </div>
         </div>
       </section>
 
-      <section class="section glass" data-reveal>
-        <h2 class="section-title"><span></span><span data-i18n="football.ritual.title">Matchday Ritual</span></h2>
+      <section class="section glass">
+        <h2 class="section-title"><span data-i18n="football.news.title">Match archive</span></h2>
+        <p style="color: var(--muted); line-height: 1.7" data-i18n="football.news.desc">March 2026</p>
+        <div class="news-grid">
+          <article class="news-card">
+            <div class="content">
+              <div class="meta">
+                <span>2026-03-22</span>
+                <span>ESPN</span>
+              </div>
+              <a
+                href="https://www.espn.com/soccer/match/_/gameId/748433/atletico-madrid-real-madrid"
+                target="_blank"
+                rel="noreferrer"
+                data-i18n="football.news.item1.title"
+              >
+                Madrid derby final: Real Madrid 3-2 Atletico (LaLiga)
+              </a>
+              <p style="color: var(--muted)" data-i18n="football.news.item1.body">
+                ESPN match center confirms Madrid won 3-2 at the Bernabeu in a key league clash before the
+                April run-in.
+              </p>
+            </div>
+          </article>
+
+          <article class="news-card">
+            <div class="content">
+              <div class="meta">
+                <span>2026-03-17</span>
+                <span>ESPN</span>
+              </div>
+              <a
+                href="https://www.espn.com/soccer/match/_/gameId/401862647/real-madrid-manchester-city"
+                target="_blank"
+                rel="noreferrer"
+                data-i18n="football.news.item2.title"
+              >
+                UEFA UCL result: Man City 1-2 Real Madrid (agg 1-5)
+              </a>
+              <p style="color: var(--muted)" data-i18n="football.news.item2.body">
+                ESPN match report lists Madrid's 2-1 away win at the Etihad, sealing qualification with a 5-1
+                aggregate score.
+              </p>
+            </div>
+          </article>
+
+          <article class="news-card">
+            <div class="content">
+              <div class="meta">
+                <span>2026-04-04</span>
+                <span>ESPN Fixtures</span>
+              </div>
+              <a
+                href="https://www.espn.com/soccer/team/fixtures/_/id/86/real-madrid"
+                target="_blank"
+                rel="noreferrer"
+                data-i18n="football.news.item3.title"
+              >
+                Upcoming fixtures: Mallorca vs Real Madrid (Apr 4), then Bayern (Apr 7)
+              </a>
+              <p style="color: var(--muted)" data-i18n="football.news.item3.body">
+                ESPN fixtures list Mallorca away on April 4, 2026, followed by the UCL quarterfinal first leg
+                vs Bayern on April 7.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section glass">
+        <h2 class="section-title"><span data-i18n="football.ritual.title">Matchday Ritual</span></h2>
         <p style="color: var(--muted); line-height: 1.7" data-i18n="football.ritual.body">
           Weekend matchdays are for early line-up checks, tactical notes, and a late-night highlight replay.
           Hala Madrid y nada más.
         </p>
       </section>
-
-      <div class="footer"><span data-i18n="common.footer.back">Back to</span> <a href="../" data-i18n="common.footer.home">Home</a></div>
     </main>
+    <footer class="wrap">
+      <span>© Jack Yu</span><a href="mailto:yrhrealmadrid@163.com">yrhrealmadrid@163.com</a>
+    </footer>
 
     <script src="../js/main.js"></script>
   </body>

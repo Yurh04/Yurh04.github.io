@@ -1,248 +1,516 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Travel | Jack Yu</title>
-  <link rel="stylesheet" href="../css/style.css" />
-  <link
-    rel="stylesheet"
-    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-    crossorigin=""
-  />
-</head>
-<body data-title-key="title.travel">
-  <header class="topbar">
-    <div class="inner">
-      <div class="logo" data-i18n="travel.logo">Jack Yu / Travel</div>
-      <div class="topbar-actions">
-        <nav class="nav">
-          <a href="../" data-i18n="common.nav.home">Home</a>
-          <a href="../about/" data-i18n="common.nav.about">About</a>
-          <a href="../favorites/" data-i18n="common.nav.favorites">Favorites</a>
-          <a href="../devlog/" data-i18n="common.nav.thoughts">Thoughts</a>
-          <a href="../football/" data-i18n="common.nav.football">Football</a>
-          <a class="is-active" href="../travel/" data-i18n="common.nav.travel">Travel</a>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Travel | Jack Yu</title>
+    <meta name="description" content="Explore my trips from Beijing on an interactive map." />
+    <link rel="icon" href="../assets/peak.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link
+      rel="stylesheet"
+      href="../assets/leaflet/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+  </head>
+  <body data-title-key="title.travel">
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../"><img src="../assets/peak.svg" alt="" />Jack Yu</a>
+        <nav id="navigation">
+          <a href="../" data-i18n="common.nav.home">Home</a
+          ><a href="../about/" data-i18n="common.nav.about">About</a
+          ><a href="../devlog/" data-i18n="common.nav.thoughts">Thoughts</a
+          ><a href="../football/" data-i18n="common.nav.football">Football</a
+          ><a href="../travel/" aria-current="page" data-i18n="common.nav.travel">Travel</a
+          ><a href="../favorites/" data-i18n="common.nav.favorites">Favorites</a>
         </nav>
         <button class="lang-toggle" type="button" aria-label="Switch language">
-          <span class="lang-toggle-text">中文</span>
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <ellipse cx="12" cy="12" rx="4" ry="10" />
+            <path d="M2 12h20" /></svg
+          ><span class="lang-toggle-text">中文</span>
+        </button>
+        <button
+          class="menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Menu"
+          data-i18n-aria-label="common.menu"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 7h18M3 17h18" />
+          </svg>
         </button>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main class="container">
-    <section class="glass" data-reveal>
-      <h1 class="hero-title" data-i18n="travel.hero.title">Travel Gallery</h1>
-      <p class="hero-subtitle" data-i18n="travel.hero.subtitle">World map · Beijing to every destination.</p>
+    <main class="container">
+      <section class="glass">
+        <h1 class="hero-title" data-i18n="travel.hero.title">Travel Gallery</h1>
+        <div class="trip-intro">
+          <p class="hero-subtitle" data-i18n="travel.hero.subtitle">
+            From Beijing to the world. Open a stop to explore its photos and story.
+          </p>
 
-      <div class="map-wrap">
-        <div id="travel-map"></div>
-        <div class="map-legend" data-i18n="travel.legend">Beijing → Destinations</div>
-        <div class="map-photo-viewer" id="map-photo-viewer" hidden>
-          <div class="map-photo-viewer-head">
-            <h4 id="map-photo-viewer-title" data-i18n="travel.viewer.title">Trip photos</h4>
-            <button id="map-photo-viewer-close" type="button" aria-label="Close photos" data-i18n="travel.viewer.close">Close</button>
+          <div class="travel-tools">
+            <button id="toggle-map" aria-controls="map-panel" aria-expanded="true"></button
+            ><button id="reset-map" data-i18n="travel.reset" hidden>All trips</button>
           </div>
-          <div class="map-photo-viewer-grid" id="map-photo-viewer-grid"></div>
         </div>
-        <div class="map-data" hidden>
-          <span data-name="Beijing" data-lat="39.9042" data-lon="116.4074" data-type="origin"></span>
-          <span data-name="Seoul" data-lat="37.5665" data-lon="126.9780" data-type="destination"></span>
-          <span data-name="Singapore" data-lat="1.3521" data-lon="103.8198" data-type="destination"></span>
-          <span data-name="Doha" data-lat="25.2854" data-lon="51.5310" data-type="destination"></span>
-          <span data-name="Abu Dhabi" data-lat="24.4539" data-lon="54.3773" data-type="destination"></span>
-          <span data-name="London" data-lat="51.5074" data-lon="-0.1278" data-type="destination"></span>
-          <span data-name="Paris" data-lat="48.8566" data-lon="2.3522" data-type="destination"></span>
-          <span data-name="Madrid" data-lat="40.4168" data-lon="-3.7038" data-type="destination"></span>
-          <span data-name="Lisbon" data-lat="38.7223" data-lon="-9.1393" data-type="destination"></span>
-          <span data-name="Vienna" data-lat="48.2082" data-lon="16.3738" data-type="destination"></span>
-          <span data-name="Berlin" data-lat="52.52" data-lon="13.4050" data-type="destination"></span>
-          <span data-name="Amsterdam" data-lat="52.3676" data-lon="4.9041" data-type="destination"></span>
-          <span data-name="Brussels" data-lat="50.8503" data-lon="4.3517" data-type="destination"></span>
-          <span data-name="Rome" data-lat="41.9028" data-lon="12.4964" data-type="destination"></span>
-          <span data-name="Zurich" data-lat="47.3769" data-lon="8.5417" data-type="destination"></span>
-          <span data-name="Tokyo" data-lat="35.6762" data-lon="139.6503" data-type="destination"></span>
-          <span data-name="Taipei" data-lat="25.0330" data-lon="121.5654" data-type="destination"></span>
-          <span data-name="Hong Kong" data-lat="22.3193" data-lon="114.1694" data-type="destination"></span>
-          <span data-name="Bangkok" data-lat="13.7563" data-lon="100.5018" data-type="destination"></span>
-          <span data-name="Jakarta" data-lat="-6.2088" data-lon="106.8456" data-type="destination"></span>
-          <span data-name="New York" data-lat="40.7128" data-lon="-74.0060" data-type="destination"></span>
+        <div class="map-wrap" id="map-panel">
+          <div id="travel-map"></div>
+          <div class="map-legend">Beijing → Destinations</div>
         </div>
-      </div>
+        <section id="trip-detail" hidden tabindex="-1">
+          <div class="trip-pager">
+            <span id="trip-detail-year"></span><button id="prev-trip">←</button
+            ><button id="next-trip">→</button>
+          </div>
+          <h2 id="trip-detail-title"></h2>
+          <p id="trip-detail-route"></p>
+          <div class="stops"></div>
+          <article id="station" aria-live="polite">
+            <div id="gallery"></div>
+            <div class="place-copy">
+              <div id="stop-index"></div>
+              <h3 id="place-title"></h3>
+              <p id="place-note"></p>
+              <a id="external-map" target="_blank" rel="noopener noreferrer"></a>
+              <details id="photo-info">
+                <summary></summary>
+                <ol></ol>
+              </details>
+            </div>
+          </article>
+        </section>
+        <dialog id="trip-viewer" aria-labelledby="photo-caption">
+          <button id="close-viewer" type="button">×</button>
+          <button id="prev-photo" type="button">←</button>
+          <img alt="" /><button id="next-photo" type="button">→</button>
+          <div aria-live="polite">
+            <p id="photo-caption"></p>
+            <p id="photo-credit"></p>
+          </div>
+        </dialog>
+        <div class="archive-bar">
+          <h2 id="trip-count"></h2>
+          <select id="year-filter"></select>
+        </div>
+        <div class="travel-grid">
+          <button
+            type="button"
+            aria-pressed="false"
+            class="travel-card"
+            data-country="Vietnam"
+            data-zh="越南"
+            data-year="2026.10"
+            data-route="Ho Chi Minh City,10.77556,106.70194;Nha Trang,12.24111,109.19111"
+            data-names="胡志明市 芽庄"
+            data-note-en="In October 2026, I visited Ho Chi Minh City and Nha Trang. Two waterfronts frame this trip, the skyline along the Saigon River and the long curve of the beach at Nha Trang Bay."
+            data-note-zh="2026 年 10 月，我去了越南的胡志明市和芽庄。一站是西贡河畔的城市天际线，一站是沿着芽庄湾铺开的长滩。"
+          >
+            <img data-src="../assets/travel/nha-trang-1-small.webp" loading="lazy" alt="" />
+            <span class="overlay"><strong>Vietnam</strong><span>2026.10</span></span>
+          </button>
+          <button
+            type="button"
+            aria-pressed="false"
+            class="travel-card"
+            data-country="South Korea"
+            data-zh="韩国"
+            data-year="2025"
+            data-route="Seoul,37.5665,126.978"
+            data-names="首尔"
+            data-note-en="The Han River divides Seoul into northern and southern banks. Follow the bends west toward the coast."
+            data-note-zh="汉江穿过首尔，把城市分成南北两岸。沿着河道向西看，能看到首尔与海岸之间的距离。"
+          >
+            <img data-src="../assets/travel/seoul-1-small.webp" loading="lazy" alt="" /><span class="overlay"
+              ><strong>South Korea</strong><span>2025</span></span
+            >
+          </button>
+          <button
+            type="button"
+            aria-pressed="false"
+            class="travel-card"
+            data-country="Singapore"
+            data-zh="新加坡"
+            data-year="2025"
+            data-route="Singapore,1.3521,103.8198"
+            data-names="新加坡"
+            data-note-en="Twelve years after my first entry for Singapore, the same island appears in my journal again."
+            data-note-zh="时隔十二年，再次把新加坡标在地图上。两次行程落在同一座岛上，分别是 2013 年和 2025 年。"
+          >
+            <img data-src="../assets/travel/singapore-1-small.webp" loading="lazy" alt="" /><span
+              class="overlay"
+              ><strong>Singapore</strong><span>2025</span></span
+            >
+          </button>
+          <button
+            type="button"
+            aria-pressed="false"
+            class="travel-card"
+            data-country="Spain"
+            data-zh="西班牙"
+            data-year="2024.07–08"
+            data-route="Madrid,40.4168,-3.7038;Toledo,39.8628,-4.0273;Mallorca,39.6953,3.0176"
+            data-names="马德里 托莱多 马略卡岛"
+            data-note-en="Back in Madrid six years later. The route heads south to Toledo, then east across the Mediterranean to Mallorca."
+            data-note-zh="六年后重返马德里。这次的路线先向南到托莱多，再向东跨过地中海，到达马略卡岛。"
+          >
+            <img data-src="../assets/travel/madrid-1-small.webp" loading="lazy" alt="" /><span class="overlay"
+              ><strong>Spain</strong><span>2024.07–08</span></span
+            >
+          </button>
+          <button
+            type="button"
+            aria-pressed="false"
+            class="travel-card"
+            data-country="Portugal"
+            data-zh="葡萄牙"
+            data-year="2024.07–08"
+            data-route="Porto,41.1579,-8.6291;Coimbra,40.2033,-8.4103;Lisbon,38.7223,-9.1393"
+            data-names="波尔图 科英布拉 里斯本"
+            data-note-en="Three rivers mark this southbound route. The Douro runs through Porto, the Mondego through Coimbra, and the Tagus opens out at Lisbon."
+            data-note-zh="从北往南，三座城市串起三条河。波尔图在杜罗河畔，科英布拉沿蒙德古河展开，最后到达特茹河口的里斯本。"
+          >
+            <img data-src="../assets/travel/porto-1-small.webp" loading="lazy" alt="" /><span class="overlay"
+              ><strong>Portugal</strong><span>2024.07–08</span></span
+            >
+          </button>
+          <button
+            type="button"
+            aria-pressed="false"
+            class="travel-card"
+            data-country="Qatar"
+            data-zh="卡塔尔"
+            data-year="2024"
+            data-route="Doha,25.2854,51.531"
+            data-names="多哈"
+            data-note-en="Doha curves around a bay. To the southeast lies Abu Dhabi, another stop in my 2024 journal."
+            data-note-zh="多哈沿海湾展开。从这里往东南看，同一年记录的另一站是阿布扎比。"
+          >
+            <img data-src="../assets/travel/doha-1-small.webp" loading="lazy" alt="" /><span class="overlay"
+              ><strong>Qatar</strong><span>2024</span></span
+            >
+          </button>
+          <button
+            type="button"
+            aria-pressed="false"
+            class="travel-card"
+            data-country="UAE"
+            data-zh="阿联酋"
+            data-year="2024"
+            data-route="Abu Dhabi,24.4539,54.3773"
+            data-names="阿布扎比"
+            data-note-en="Islands and channels shape Abu Dhabi’s coast. Zoom out to see how it sits across the Gulf from Doha."
+            data-note-zh="阿布扎比的海岸由岛屿和水道组成。缩小地图，可以把它和多哈放在同一片海湾里看。"
+          >
+            <img data-src="../assets/travel/abu-dhabi-1-small.webp" loading="lazy" alt="" /><span
+              class="overlay"
+              ><strong>UAE</strong><span>2024</span></span
+            >
+          </button>
+          <button
+            type="button"
+            aria-pressed="false"
+            class="travel-card"
+            data-country="Austria"
+            data-zh="奥地利"
+            data-year="2023.07–08"
+            data-route="Vienna,48.2082,16.3738;Salzburg,47.8095,13.0550"
+            data-names="维也纳 萨尔茨堡"
+            data-note-en="From Vienna on the Danube, the route runs west across Austria to Salzburg near the German border."
+            data-note-zh="从多瑙河畔的维也纳一路向西，到靠近德国边境的萨尔茨堡。两站之间是奥地利从东到西的一段横切面。"
+          >
+            <img data-src="../assets/travel/vienna-1-small.webp" loading="lazy" alt="" /><span class="overlay"
+              ><strong>Austria</strong><span>2023.07–08</span></span
+            >
+          </button>
+          <button
+            type="button"
+            aria-pressed="false"
+            class="travel-card"
+            data-country="Germany"
+            data-zh="德国"
+            data-year="2023.07–08"
+            data-route="Berchtesgaden,47.6320,13.0006;Munich,48.1351,11.5820;Heidelberg,49.3988,8.6724;Frankfurt,50.1109,8.6821;Dortmund,51.5136,7.4653;Cologne,50.9375,6.9603;Aachen,50.7753,6.0839"
+            data-names="贝希特斯加登 慕尼黑 海德堡 法兰克福 多特蒙德 科隆 亚琛"
+            data-note-en="Seven stops from the Alpine foothills to Aachen. The route heads north through Munich, Heidelberg and Frankfurt, then turns southwest from Dortmund through Cologne."
+            data-note-zh="七站从阿尔卑斯山脚开始，经慕尼黑、海德堡和法兰克福北上，再从多特蒙德折往科隆，最后到达西部边境的亚琛。"
+          >
+            <img data-src="../assets/travel/berchtesgaden-1-small.webp" loading="lazy" alt="" /><span
+              class="overlay"
+              ><strong>Germany</strong><span>2023.07–08</span></span
+            >
+          </button>
+          <button
+            type="button"
+            aria-pressed="false"
+            class="travel-card"
+            data-country="Netherlands"
+            data-zh="荷兰"
+            data-year="2023.07–08"
+            data-route="Amsterdam,52.3676,4.9041"
+            data-names="阿姆斯特丹"
+            data-note-en="This entry centers on Amsterdam. The canals form a series of rings around the old city."
+            data-note-zh="这趟记录集中在阿姆斯特丹。放大市中心，可以看到一圈圈向外展开的运河。"
+          >
+            <img data-src="../assets/travel/amsterdam-1-small.webp" loading="lazy" alt="" /><span
+              class="overlay"
+              ><strong>Netherlands</strong><span>2023.07–08</span></span
+            >
+          </button>
+          <button
+            type="button"
+            aria-pressed="false"
+            class="travel-card"
+            data-country="Belgium"
+            data-zh="比利时"
+            data-year="2023.07–08"
+            data-route="Brussels,50.8503,4.3517"
+            data-names="布鲁塞尔"
+            data-note-en="Brussels sits south of Amsterdam. Both capitals appear in my summer 2023 journal."
+            data-note-zh="布鲁塞尔在阿姆斯特丹以南。两座首都都出现在 2023 年夏天的路线里。"
+          >
+            <img data-src="../assets/travel/brussels-1-small.webp" loading="lazy" alt="" /><span
+              class="overlay"
+              ><strong>Belgium</strong><span>2023.07–08</span></span
+            >
+          </button>
+          <button
+            type="button"
+            aria-pressed="false"
+            class="travel-card"
+            data-country="United Kingdom"
+            data-zh="英国"
+            data-year="2019"
+            data-route="Hastings,50.85500,0.58333;Brighton,50.82083,-0.13750;London,51.5074,-0.1278;Oxford,51.75194,-1.25778;Cambridge,52.20500,0.12250"
+            data-names="黑斯廷斯 布莱顿 伦敦 牛津 剑桥"
+            data-note-en="Along the south coast of England from Hastings to Brighton, then north to London. The last two stops were Oxford and Cambridge, from college spires to the banks of the Cam."
+            data-note-zh="沿英格兰南岸从黑斯廷斯到布莱顿，随后北上伦敦。最后两站是牛津和剑桥，一座以学院尖塔闻名，一座沿康河展开。"
+          >
+            <img data-src="../assets/travel/hastings-1-small.webp" loading="lazy" alt="" /><span
+              class="overlay"
+              ><strong>United Kingdom</strong><span>2019</span></span
+            >
+          </button>
+          <button
+            type="button"
+            aria-pressed="false"
+            class="travel-card"
+            data-country="Italy"
+            data-zh="意大利"
+            data-year="2019"
+            data-route="Rome,41.9028,12.4964;Florence,43.7696,11.2558;Milan,45.4642,9.1900;Venice,45.4408,12.3155"
+            data-names="罗马 佛罗伦萨 米兰 威尼斯"
+            data-note-en="From Rome to Florence and northwest to Milan, then east across northern Italy to the Venetian Lagoon."
+            data-note-zh="从罗马到佛罗伦萨，再往西北到米兰。最后向东穿过意大利北部，在威尼斯的潟湖边结束这段行程。"
+          >
+            <img data-src="../assets/travel/rome-1-small.webp" loading="lazy" alt="" /><span class="overlay"
+              ><strong>Italy</strong><span>2019</span></span
+            >
+          </button>
+          <button
+            type="button"
+            aria-pressed="false"
+            class="travel-card"
+            data-country="Switzerland"
+            data-zh="瑞士"
+            data-year="2019"
+            data-route="Bern,46.9480,7.4474;Geneva,46.2044,6.1432;Spiez,46.6885,7.6796;Interlaken,46.6863,7.8632;Lauterbrunnen,46.5950,7.90745;Lucerne,47.0502,8.3093"
+            data-names="伯尔尼 日内瓦 士必士 因特拉肯 劳特布伦嫩 卢塞恩"
+            data-note-en="From Bern to Geneva and back east to Spiez on Lake Thun. The route continues through Interlaken into the Lauterbrunnen Valley and ends in Lucerne."
+            data-note-zh="从伯尔尼到日内瓦，折回图恩湖畔的士必士。经因特拉肯进入劳特布伦嫩山谷，最后一站是卢塞恩。"
+          >
+            <img data-src="../assets/travel/bern-1-small.webp" loading="lazy" alt="" /><span class="overlay"
+              ><strong>Switzerland</strong><span>2019</span></span
+            >
+          </button>
+          <button
+            type="button"
+            aria-pressed="false"
+            class="travel-card"
+            data-country="France"
+            data-zh="法国"
+            data-year="2018"
+            data-route="Paris,48.8566,2.3522"
+            data-names="巴黎"
+            data-note-en="The Seine splits around islands in central Paris. Its direction of flow gives the Left and Right Banks their names."
+            data-note-zh="塞纳河穿城而过，在巴黎市中心分出几座河心岛。左右岸的叫法也来自这条河。"
+          >
+            <img data-src="../assets/travel/paris-1-small.webp" loading="lazy" alt="" /><span class="overlay"
+              ><strong>France</strong><span>2018</span></span
+            >
+          </button>
+          <button
+            type="button"
+            aria-pressed="false"
+            class="travel-card"
+            data-country="Spain"
+            data-zh="西班牙"
+            data-year="2018"
+            data-route="Barcelona,41.38278,2.17694;Valencia,39.47000,-0.37639;Granada,37.175,-3.6;Madrid,40.4168,-3.7038;Seville,37.38861,-5.99500;Ronda,36.73722,-5.16472"
+            data-names="巴塞罗那 瓦伦西亚 格拉纳达 马德里 塞维利亚 龙达"
+            data-note-en="From Barcelona and Valencia on the Mediterranean to the hills of Granada, then north to Madrid and south again to Seville and the gorge at Ronda."
+            data-note-zh="从地中海边的巴塞罗那和瓦伦西亚，到格拉纳达的山城。接着北上马德里，再往南到塞维利亚，最后一站是峡谷两侧的龙达。"
+          >
+            <img data-src="../assets/travel/barcelona-1-small.webp" loading="lazy" alt="" /><span
+              class="overlay"
+              ><strong>Spain</strong><span>2018</span></span
+            >
+          </button>
+          <button
+            type="button"
+            aria-pressed="false"
+            class="travel-card"
+            data-country="United States"
+            data-zh="美国"
+            data-year="2016"
+            data-route="San Francisco,37.77750,-122.41639;Los Angeles,34.050,-118.250;San Diego,32.71500,-117.16250;Stanford,37.42750,-122.17028;Santa Barbara,34.417,-119.700"
+            data-names="旧金山 洛杉矶 圣地亚哥 斯坦福 圣巴巴拉"
+            data-note-en="Five California stops, from San Francisco to Los Angeles and San Diego, back to the Bay Area at Stanford, then on to Santa Barbara."
+            data-note-zh="加州五站，从旧金山到洛杉矶和圣地亚哥，随后回到湾区的斯坦福，再到圣巴巴拉。"
+          >
+            <img data-src="../assets/travel/san-francisco-1-small.webp" loading="lazy" alt="" /><span
+              class="overlay"
+              ><strong>United States</strong><span>2016</span></span
+            >
+          </button>
+          <button
+            type="button"
+            aria-pressed="false"
+            class="travel-card"
+            data-country="Taiwan"
+            data-zh="台湾"
+            data-year="2015"
+            data-route="Taipei,25.033,121.5654;Kaohsiung,22.61500,120.29750;Kenting,21.98,120.797"
+            data-names="台北 高雄 垦丁"
+            data-note-en="South from the Taipei basin to the harbor of Kaohsiung, then on to Kenting at the tip of the Hengchun Peninsula."
+            data-note-zh="从北部的台北一路向南，到高雄的港湾，再到恒春半岛南端的垦丁。"
+          >
+            <img data-src="../assets/travel/taipei-1-small.webp" loading="lazy" alt="" /><span class="overlay"
+              ><strong>Taiwan</strong><span>2015</span></span
+            >
+          </button>
+          <button
+            type="button"
+            aria-pressed="false"
+            class="travel-card"
+            data-country="Japan"
+            data-zh="日本"
+            data-year="2014"
+            data-route="Tokyo,35.6762,139.6503;Osaka,34.69389,135.50222"
+            data-names="东京 大阪"
+            data-note-en="From Tokyo to Osaka, two busy crossings stand out. Crowds stream across Shibuya, while the lights of Dotonbori reflect in the canal below Ebisu Bridge."
+            data-note-zh="从东京到大阪，两座城市里最热闹的路口各有模样。一边是涩谷交叉路口的人潮，另一边是道顿堀运河上的霓虹倒影。"
+          >
+            <img data-src="../assets/travel/tokyo-1-small.webp" loading="lazy" alt="" /><span class="overlay"
+              ><strong>Japan</strong><span>2014</span></span
+            >
+          </button>
+          <button
+            type="button"
+            aria-pressed="false"
+            class="travel-card"
+            data-country="Singapore"
+            data-zh="新加坡"
+            data-year="2013"
+            data-route="Singapore,1.3521,103.8198"
+            data-names="新加坡"
+            data-note-en="In 2013 I visited Singapore and Bintan, two islands north of the equator on opposite sides of the Singapore Strait."
+            data-note-zh="2013 年去了新加坡和民丹岛。两站都在赤道以北，隔着新加坡海峡。"
+          >
+            <img data-src="../assets/travel/singapore-3-small.webp" loading="lazy" alt="" /><span
+              class="overlay"
+              ><strong>Singapore</strong><span>2013</span></span
+            >
+          </button>
+          <button
+            type="button"
+            aria-pressed="false"
+            class="travel-card"
+            data-country="Indonesia"
+            data-zh="印度尼西亚"
+            data-year="2013"
+            data-route="Bintan,1.07667,104.50028"
+            data-names="民丹岛"
+            data-note-en="Bintan was my stop in Indonesia in 2013, across the water from Singapore, which I visited the same year."
+            data-note-zh="2013 年的印度尼西亚之旅在民丹岛，和同年去的新加坡隔海相望。"
+          >
+            <img data-src="../assets/travel/bintan-1-small.webp" loading="lazy" alt="" /><span class="overlay"
+              ><strong>Indonesia</strong><span>2013</span></span
+            >
+          </button>
+          <button
+            type="button"
+            aria-pressed="false"
+            class="travel-card"
+            data-country="Thailand"
+            data-zh="泰国"
+            data-year="2012"
+            data-route="Phuket,7.89000,98.39833"
+            data-names="普吉岛"
+            data-note-en="My 2012 trip to Thailand was on Phuket. Its west coast runs from Nai Yang Beach down to Kata Noi and the headland of Promthep Cape."
+            data-note-zh="2012 年的泰国之旅在普吉岛。沿着岛的西岸，从奈扬海滩到小卡塔，再往南就是伸向安达曼海的神仙半岛。"
+          >
+            <img data-src="../assets/travel/phuket-1-small.webp" loading="lazy" alt="" /><span class="overlay"
+              ><strong>Thailand</strong><span>2012</span></span
+            >
+          </button>
+          <button
+            type="button"
+            aria-pressed="false"
+            class="travel-card"
+            data-country="Hong Kong"
+            data-zh="香港"
+            data-year="2010"
+            data-route="Hong Kong,22.3193,114.1694"
+            data-names="香港"
+            data-note-en="The earliest entry in this album. Victoria Harbour separates Hong Kong Island from the Kowloon Peninsula."
+            data-note-zh="这是相册里年份最早的一站。维多利亚港把香港岛和九龙半岛分隔开来。"
+          >
+            <img data-src="../assets/travel/hong-kong-1-small.webp" loading="lazy" alt="" /><span
+              class="overlay"
+              ><strong>Hong Kong</strong><span>2010</span></span
+            >
+          </button>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>© Jack Yu</span><a href="mailto:yrhrealmadrid@163.com">yrhrealmadrid@163.com</a>
+    </footer>
 
-      <div class="trip-detail" id="trip-detail">
-        <div class="trip-detail-head">
-          <h3 id="trip-detail-title" data-i18n="travel.detail.placeholderTitle">Select a country card</h3>
-          <span id="trip-detail-year" data-i18n="travel.label.routePreview">Route preview</span>
-        </div>
-        <p id="trip-detail-route" data-i18n="travel.detail.placeholderBody">Click a travel card to zoom map and show your in-country route.</p>
-        <div class="trip-photo-grid" id="trip-photo-grid"></div>
-      </div>
-
-      <div class="travel-grid">
-        <div class="travel-card">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Seoul%20Skyline%20%286907571755%29.jpg" alt="South Korea" loading="lazy" />
-          <div class="overlay">
-            <strong>South Korea</strong>
-            <span>2025</span>
-          </div>
-        </div>
-        <div class="travel-card">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Singapore%20Skyline.jpg" alt="Singapore" loading="lazy" />
-          <div class="overlay">
-            <strong>Singapore</strong>
-            <span>2025</span>
-          </div>
-        </div>
-        <div class="travel-card">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Doha%20skyline.jpg" alt="Qatar" loading="lazy" />
-          <div class="overlay">
-            <strong>Qatar</strong>
-            <span>2024</span>
-          </div>
-        </div>
-        <div class="travel-card">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Abu%20Dhabi%20Skyline.jpg" alt="UAE" loading="lazy" />
-          <div class="overlay">
-            <strong>UAE</strong>
-            <span>2024</span>
-          </div>
-        </div>
-        <div class="travel-card" data-country="Spain" data-year="2024.07-08" data-route="Madrid,40.4168,-3.7038;Toledo,39.8628,-4.0273;Mallorca,39.6953,3.0176" data-route-photos="Madrid,https://source.unsplash.com/900x600/?madrid+spain+city|https://source.unsplash.com/900x600/?madrid+spain+street|https://source.unsplash.com/900x600/?madrid+spain+landmark;Toledo,https://source.unsplash.com/900x600/?toledo+spain+old+town|https://source.unsplash.com/900x600/?toledo+spain+city|https://source.unsplash.com/900x600/?toledo+spain+architecture;Mallorca,https://source.unsplash.com/900x600/?mallorca+spain+coast|https://source.unsplash.com/900x600/?mallorca+spain+beach|https://source.unsplash.com/900x600/?mallorca+spain+island">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Barcelona%20Skyline.jpg" alt="Spain" loading="lazy" />
-          <div class="overlay">
-            <strong>Spain</strong>
-            <span>2024.07–08</span>
-          </div>
-        </div>
-        <div class="travel-card" data-country="Portugal" data-year="2024.07-08" data-route="Porto,41.1579,-8.6291;Coimbra,40.2033,-8.4103;Lisbon,38.7223,-9.1393" data-route-photos="Porto,https://source.unsplash.com/900x600/?porto+portugal+river|https://source.unsplash.com/900x600/?porto+portugal+city|https://source.unsplash.com/900x600/?porto+portugal+architecture;Coimbra,https://source.unsplash.com/900x600/?coimbra+portugal+city|https://source.unsplash.com/900x600/?coimbra+portugal+university|https://source.unsplash.com/900x600/?coimbra+portugal+street;Lisbon,https://source.unsplash.com/900x600/?lisbon+portugal+city|https://source.unsplash.com/900x600/?lisbon+portugal+tram|https://source.unsplash.com/900x600/?lisbon+portugal+view">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lisbon%20Skyline%20%28217154099%29.jpeg" alt="Portugal" loading="lazy" />
-          <div class="overlay">
-            <strong>Portugal</strong>
-            <span>2024.07–08</span>
-          </div>
-        </div>
-        <div class="travel-card" data-country="Austria" data-year="2023.07-08" data-route="Vienna,48.2082,16.3738;Salzburg,47.8095,13.0550" data-route-photos="Vienna,https://source.unsplash.com/900x600/?vienna+austria+city|https://source.unsplash.com/900x600/?vienna+austria+palace|https://source.unsplash.com/900x600/?vienna+austria+architecture;Salzburg,https://source.unsplash.com/900x600/?salzburg+austria+city|https://source.unsplash.com/900x600/?salzburg+austria+old+town|https://source.unsplash.com/900x600/?salzburg+austria+mountain">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Vienna%20Skyline.jpg" alt="Austria" loading="lazy" />
-          <div class="overlay">
-            <strong>Austria</strong>
-            <span>2023.07–08</span>
-          </div>
-        </div>
-        <div class="travel-card" data-country="Germany" data-year="2023.07-08" data-route="Berchtesgaden,47.6320,13.0006;Munich,48.1351,11.5820;Heidelberg,49.3988,8.6724;Frankfurt,50.1109,8.6821;Dortmund,51.5136,7.4653;Cologne,50.9375,6.9603;Aachen,50.7753,6.0839" data-route-photos="Berchtesgaden,https://source.unsplash.com/900x600/?berchtesgaden+germany+mountain|https://source.unsplash.com/900x600/?berchtesgaden+germany+lake|https://source.unsplash.com/900x600/?berchtesgaden+germany+alps;Munich,https://source.unsplash.com/900x600/?munich+germany+city|https://source.unsplash.com/900x600/?munich+germany+old+town|https://source.unsplash.com/900x600/?munich+germany+architecture;Heidelberg,https://source.unsplash.com/900x600/?heidelberg+germany+castle|https://source.unsplash.com/900x600/?heidelberg+germany+city|https://source.unsplash.com/900x600/?heidelberg+germany+bridge;Frankfurt,https://source.unsplash.com/900x600/?frankfurt+germany+skyline|https://source.unsplash.com/900x600/?frankfurt+germany+city|https://source.unsplash.com/900x600/?frankfurt+germany+business;Dortmund,https://source.unsplash.com/900x600/?dortmund+germany+city|https://source.unsplash.com/900x600/?dortmund+germany+street|https://source.unsplash.com/900x600/?dortmund+germany+stadium;Cologne,https://source.unsplash.com/900x600/?cologne+germany+cathedral|https://source.unsplash.com/900x600/?cologne+germany+city|https://source.unsplash.com/900x600/?cologne+germany+river;Aachen,https://source.unsplash.com/900x600/?aachen+germany+city|https://source.unsplash.com/900x600/?aachen+germany+cathedral|https://source.unsplash.com/900x600/?aachen+germany+street">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Berlin%20Skyline.jpg" alt="Germany" loading="lazy" />
-          <div class="overlay">
-            <strong>Germany</strong>
-            <span>2023.07–08</span>
-          </div>
-        </div>
-        <div class="travel-card" data-country="Netherlands" data-year="2023.07-08" data-route="Amsterdam,52.3676,4.9041" data-route-photos="Amsterdam,https://source.unsplash.com/900x600/?amsterdam+netherlands+canal|https://source.unsplash.com/900x600/?amsterdam+netherlands+city|https://source.unsplash.com/900x600/?amsterdam+netherlands+bicycle">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Amsterdam%20skyline.jpg" alt="Netherlands" loading="lazy" />
-          <div class="overlay">
-            <strong>Netherlands</strong>
-            <span>2023.07–08</span>
-          </div>
-        </div>
-        <div class="travel-card" data-country="Belgium" data-year="2023.07-08" data-route="Brussels,50.8503,4.3517" data-route-photos="Brussels,https://source.unsplash.com/900x600/?brussels+belgium+grand+place|https://source.unsplash.com/900x600/?brussels+belgium+city|https://source.unsplash.com/900x600/?brussels+belgium+architecture">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Brussels%20skyline.jpg" alt="Belgium" loading="lazy" />
-          <div class="overlay">
-            <strong>Belgium</strong>
-            <span>2023.07–08</span>
-          </div>
-        </div>
-        <div class="travel-card">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/London%20Skyline.jpg" alt="United Kingdom" loading="lazy" />
-          <div class="overlay">
-            <strong>United Kingdom</strong>
-            <span>2019</span>
-          </div>
-        </div>
-        <div class="travel-card">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/New%20York%20City%20Skyline.jpg" alt="United States" loading="lazy" />
-          <div class="overlay">
-            <strong>United States</strong>
-            <span>2016</span>
-          </div>
-        </div>
-        <div class="travel-card" data-country="Italy" data-year="2019" data-route="Rome,41.9028,12.4964;Florence,43.7696,11.2558;Venice,45.4408,12.3155;Milan,45.4642,9.1900" data-route-photos="Rome,https://source.unsplash.com/900x600/?rome+italy+colosseum|https://source.unsplash.com/900x600/?rome+italy+city|https://source.unsplash.com/900x600/?rome+italy+street;Florence,https://source.unsplash.com/900x600/?florence+italy+city|https://source.unsplash.com/900x600/?florence+italy+cathedral|https://source.unsplash.com/900x600/?florence+italy+bridge;Venice,https://source.unsplash.com/900x600/?venice+italy+canal|https://source.unsplash.com/900x600/?venice+italy+city|https://source.unsplash.com/900x600/?venice+italy+gondola;Milan,https://source.unsplash.com/900x600/?milan+italy+duomo|https://source.unsplash.com/900x600/?milan+italy+city|https://source.unsplash.com/900x600/?milan+italy+street">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rome%20skyline%20panorama.jpg" alt="Italy" loading="lazy" />
-          <div class="overlay">
-            <strong>Italy</strong>
-            <span>2019</span>
-          </div>
-        </div>
-        <div class="travel-card" data-country="Switzerland" data-year="2019" data-route="Bern,46.9480,7.4474;Lucerne,47.0502,8.3093;Spiez,46.6885,7.6796;Jungfraujoch,46.5474,7.9854;Interlaken,46.6863,7.8632;Geneva,46.2044,6.1432" data-route-photos="Bern,https://source.unsplash.com/900x600/?bern+switzerland+old+town|https://source.unsplash.com/900x600/?bern+switzerland+city|https://source.unsplash.com/900x600/?bern+switzerland+street;Lucerne,https://source.unsplash.com/900x600/?lucerne+switzerland+lake|https://source.unsplash.com/900x600/?lucerne+switzerland+city|https://source.unsplash.com/900x600/?lucerne+switzerland+bridge;Spiez,https://source.unsplash.com/900x600/?spiez+switzerland+lake|https://source.unsplash.com/900x600/?spiez+switzerland+mountain|https://source.unsplash.com/900x600/?spiez+switzerland+village;Jungfraujoch,https://source.unsplash.com/900x600/?jungfraujoch+switzerland+snow|https://source.unsplash.com/900x600/?jungfrau+switzerland+mountain|https://source.unsplash.com/900x600/?jungfraujoch+switzerland+alps;Interlaken,https://source.unsplash.com/900x600/?interlaken+switzerland+lake|https://source.unsplash.com/900x600/?interlaken+switzerland+mountain|https://source.unsplash.com/900x600/?interlaken+switzerland+valley;Geneva,https://source.unsplash.com/900x600/?geneva+switzerland+lake|https://source.unsplash.com/900x600/?geneva+switzerland+city|https://source.unsplash.com/900x600/?geneva+switzerland+landmark">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Z%C3%BCrich%20Skyline.JPG" alt="Switzerland" loading="lazy" />
-          <div class="overlay">
-            <strong>Switzerland</strong>
-            <span>2019</span>
-          </div>
-        </div>
-        <div class="travel-card">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Paris%20Skyline.jpg" alt="France" loading="lazy" />
-          <div class="overlay">
-            <strong>France</strong>
-            <span>2018</span>
-          </div>
-        </div>
-        <div class="travel-card">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Madrid%20Skyline.jpg" alt="Spain" loading="lazy" />
-          <div class="overlay">
-            <strong>Spain</strong>
-            <span>2018</span>
-          </div>
-        </div>
-        <div class="travel-card">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tokyo%20Skyline.jpg" alt="Japan" loading="lazy" />
-          <div class="overlay">
-            <strong>Japan</strong>
-            <span>2014</span>
-          </div>
-        </div>
-        <div class="travel-card">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/2015%20Taipei%20skyline%20viewed%20from%20Taipei%20101.jpg" alt="Taiwan" loading="lazy" />
-          <div class="overlay">
-            <strong>Taiwan</strong>
-            <span>2015</span>
-          </div>
-        </div>
-        <div class="travel-card">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hong-Kong%20skyline.JPG" alt="Hong Kong" loading="lazy" />
-          <div class="overlay">
-            <strong>Hong Kong</strong>
-            <span>2010</span>
-          </div>
-        </div>
-        <div class="travel-card">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bangkok%20skyline.jpg" alt="Thailand" loading="lazy" />
-          <div class="overlay">
-            <strong>Thailand</strong>
-            <span>2012</span>
-          </div>
-        </div>
-        <div class="travel-card">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Singapore%20Skyline.jpg" alt="Singapore" loading="lazy" />
-          <div class="overlay">
-            <strong>Singapore</strong>
-            <span>2013</span>
-          </div>
-        </div>
-        <div class="travel-card">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Jakarta%20Skyline.jpeg" alt="Indonesia" loading="lazy" />
-          <div class="overlay">
-            <strong>Indonesia</strong>
-            <span>2013</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="footer"><span data-i18n="common.footer.back">Back to</span> <a href="../" data-i18n="common.footer.home">Home</a></div>
-  </main>
-
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script src="../js/main.js"></script>
-</body>
+    <script
+      src="../assets/leaflet/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/places.js"></script>
+    <script src="../js/travel.js"></script>
+  </body>
 </html>
