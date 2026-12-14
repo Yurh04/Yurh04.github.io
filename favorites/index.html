@@ -6,7 +6,8 @@
     <title>Favorites | Jack Yu</title>
     <meta name="description" content="Tennis, Carlos Alcaraz, skiing, football and games in pictures." />
     <link rel="icon" href="../assets/peak.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="../css/style.css" />
+    <script src="../js/theme-init.js"></script>
+    <link rel="stylesheet" href="../css/style.css?v=alpine1" />
   </head>
   <body data-title-key="title.favorites">
     <header>
@@ -20,6 +21,12 @@
           ><a href="../travel/" data-i18n="common.nav.travel">Travel</a
           ><a href="../favorites/" aria-current="page" data-i18n="common.nav.favorites">Favorites</a>
         </nav>
+        <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z" />
+            <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+          </svg>
+        </button>
         <button class="lang-toggle" type="button" aria-label="Switch language">
           <svg
             width="20"
@@ -372,6 +379,6 @@
       <span>© Jack Yu</span><a href="mailto:yrhrealmadrid@163.com">yrhrealmadrid@163.com</a>
     </footer>
 
-    <script src="../js/main.js"></script>
+    <script src="../js/main.js?v=alpine1"></script>
   </body>
 </html>

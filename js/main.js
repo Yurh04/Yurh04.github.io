@@ -376,7 +376,23 @@ const t = (key, vars = {}) => {
   );
 };
 
+const themeToggle = document.querySelector(".theme-toggle");
+function updateThemeToggle() {
+  const dark = document.documentElement.dataset.theme === "dark";
+  themeToggle.setAttribute("aria-pressed", String(dark));
+  themeToggle.setAttribute("aria-label", currentLanguage === "zh" ? "深色模式" : "Dark mode");
+}
+themeToggle.addEventListener("click", () => {
+  const root = document.documentElement;
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  try {
+    localStorage.setItem("site-theme", root.dataset.theme);
+  } catch { /* Keep the current page usable without storage. */ }
+  updateThemeToggle();
+});
+
 const updateLanguageToggle = () => {
+  updateThemeToggle();
   document.querySelectorAll(".lang-toggle").forEach((button) => {
     button.setAttribute("aria-label", t("common.lang.aria"));
     const textNode = button.querySelector(".lang-toggle-text");
