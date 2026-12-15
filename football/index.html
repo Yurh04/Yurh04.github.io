@@ -7,7 +7,7 @@
     <meta name="description" content="Real Madrid fixtures, results and matchday notes." />
     <link rel="icon" href="../assets/peak.svg" type="image/svg+xml" />
     <script src="../js/theme-init.js"></script>
-    <link rel="stylesheet" href="../css/style.css?v=alpine1" />
+    <link rel="stylesheet" href="../css/style.css?v=orbit1" />
   </head>
   <body data-title-key="title.football">
     <header>
@@ -22,9 +22,21 @@
           ><a href="../favorites/" data-i18n="common.nav.favorites">Favorites</a>
         </nav>
         <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <svg
+            width="19"
+            height="19"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
             <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z" />
-            <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+            <g class="sun">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+            </g>
           </svg>
         </button>
         <button class="lang-toggle" type="button" aria-label="Switch language">
@@ -68,157 +80,146 @@
       </div>
     </header>
 
-    <main class="container">
-      <section class="glass football-hero">
-        <div>
-          <h1 data-i18n="football.hero.title">Hala Madrid</h1>
-          <p data-i18n="football.hero.body">
+    <main>
+      <section class="vista vista-football">
+        <div class="wrap">
+          <div class="location"><i></i>Real Madrid CF</div>
+          <h1><span data-i18n="football.hero.title">Hala Madrid</span><b aria-hidden="true">.</b></h1>
+          <p class="bio" data-i18n="football.hero.body">
             I’m a die-hard Madridista. This page collects the latest Real Madrid updates, fixtures, and match
             headlines, plus a few personal notes.
           </p>
-          <div style="margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap">
-            <span class="football-badge" data-i18n="football.hero.badge1">Real Madrid · Since 1902</span>
-            <span class="football-badge" data-i18n="football.hero.badge2">Position: CM · Through Balls</span>
-          </div>
-        </div>
-        <div>
-          <img
-            class="football-crest"
-            src="https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg"
-            alt="Real Madrid crest"
-          />
-          <div class="football-banner">
-            <img src="../assets/web/ronaldo-madrid.webp" alt="Cristiano Ronaldo" />
-          </div>
         </div>
       </section>
-
-      <section class="section glass">
-        <h2 class="section-title"><span data-i18n="football.standings.title">La Liga Standings</span></h2>
-        <div class="standings-panel" id="standings-panel">
-          <p class="match-loading" data-i18n="football.loading.standings">Loading standings...</p>
-        </div>
-      </section>
-
-      <section class="section glass">
-        <h2 class="section-title"><span data-i18n="football.center.title">Match Center</span></h2>
-        <p style="color: var(--muted); line-height: 1.7" data-i18n="football.center.desc">
-          Live from public football data: next fixture plus recent Real Madrid results.
-        </p>
-        <div id="match-center" class="match-center">
-          <article class="latest-match-card" id="latest-match-card">
-            <p class="match-loading" data-i18n="football.loading.latest">Loading latest match...</p>
-          </article>
-          <div class="history-panel">
-            <h3 data-i18n="football.center.recent">Recent Results</h3>
-            <div class="history-table-wrap">
-              <table class="history-table">
-                <thead>
-                  <tr>
-                    <th data-i18n="football.table.date">Date</th>
-                    <th data-i18n="football.table.competition">Competition</th>
-                    <th data-i18n="football.table.match">Match</th>
-                    <th data-i18n="football.table.score">Score</th>
-                  </tr>
-                </thead>
-                <tbody id="match-history-body">
-                  <tr>
-                    <td colspan="4" class="match-loading" data-i18n="football.loading.history">
-                      Loading match history...
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="match-source">
-              <span data-i18n="football.label.dataSource">Data source:</span>
-              <a href="https://www.thesportsdb.com/" target="_blank" rel="noreferrer">TheSportsDB</a>
-            </p>
+      <div class="container madrid">
+        <section class="section glass">
+          <h2 class="section-title"><span data-i18n="football.standings.title">La Liga Standings</span></h2>
+          <div class="standings-panel" id="standings-panel">
+            <p class="match-loading" data-i18n="football.loading.standings">Loading standings...</p>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section class="section glass">
-        <h2 class="section-title"><span data-i18n="football.news.title">Match archive</span></h2>
-        <p style="color: var(--muted); line-height: 1.7" data-i18n="football.news.desc">March 2026</p>
-        <div class="news-grid">
-          <article class="news-card">
-            <div class="content">
-              <div class="meta">
-                <span>2026-03-22</span>
-                <span>ESPN</span>
+        <section class="section glass">
+          <h2 class="section-title"><span data-i18n="football.center.title">Match Center</span></h2>
+          <p style="color: var(--muted); line-height: 1.7" data-i18n="football.center.desc">
+            Live from public football data: next fixture plus recent Real Madrid results.
+          </p>
+          <div id="match-center" class="match-center">
+            <article class="latest-match-card" id="latest-match-card">
+              <p class="match-loading" data-i18n="football.loading.latest">Loading latest match...</p>
+            </article>
+            <div class="history-panel">
+              <h3 data-i18n="football.center.recent">Recent Results</h3>
+              <div class="history-table-wrap">
+                <table class="history-table">
+                  <thead>
+                    <tr>
+                      <th data-i18n="football.table.date">Date</th>
+                      <th data-i18n="football.table.competition">Competition</th>
+                      <th data-i18n="football.table.match">Match</th>
+                      <th data-i18n="football.table.score">Score</th>
+                    </tr>
+                  </thead>
+                  <tbody id="match-history-body">
+                    <tr>
+                      <td colspan="4" class="match-loading" data-i18n="football.loading.history">
+                        Loading match history...
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
-              <a
-                href="https://www.espn.com/soccer/match/_/gameId/748433/atletico-madrid-real-madrid"
-                target="_blank"
-                rel="noreferrer"
-                data-i18n="football.news.item1.title"
-              >
-                Madrid derby final: Real Madrid 3-2 Atletico (LaLiga)
-              </a>
-              <p style="color: var(--muted)" data-i18n="football.news.item1.body">
-                ESPN match center confirms Madrid won 3-2 at the Bernabeu in a key league clash before the
-                April run-in.
+              <p class="match-source">
+                <span data-i18n="football.label.dataSource">Data source:</span>
+                <a href="https://www.thesportsdb.com/" target="_blank" rel="noreferrer">TheSportsDB</a>
               </p>
             </div>
-          </article>
+          </div>
+        </section>
 
-          <article class="news-card">
-            <div class="content">
-              <div class="meta">
-                <span>2026-03-17</span>
-                <span>ESPN</span>
+        <section class="section glass">
+          <h2 class="section-title"><span data-i18n="football.news.title">Match archive</span></h2>
+          <p style="color: var(--muted); line-height: 1.7" data-i18n="football.news.desc">March 2026</p>
+          <div class="news-grid">
+            <article class="news-card">
+              <div class="content">
+                <div class="meta">
+                  <span>2026-03-22</span>
+                  <span>ESPN</span>
+                </div>
+                <a
+                  href="https://www.espn.com/soccer/match/_/gameId/748433/atletico-madrid-real-madrid"
+                  target="_blank"
+                  rel="noreferrer"
+                  data-i18n="football.news.item1.title"
+                >
+                  Madrid derby final: Real Madrid 3-2 Atletico (LaLiga)
+                </a>
+                <p style="color: var(--muted)" data-i18n="football.news.item1.body">
+                  ESPN match center confirms Madrid won 3-2 at the Bernabeu in a key league clash before the
+                  April run-in.
+                </p>
               </div>
-              <a
-                href="https://www.espn.com/soccer/match/_/gameId/401862647/real-madrid-manchester-city"
-                target="_blank"
-                rel="noreferrer"
-                data-i18n="football.news.item2.title"
-              >
-                UEFA UCL result: Man City 1-2 Real Madrid (agg 1-5)
-              </a>
-              <p style="color: var(--muted)" data-i18n="football.news.item2.body">
-                ESPN match report lists Madrid's 2-1 away win at the Etihad, sealing qualification with a 5-1
-                aggregate score.
-              </p>
-            </div>
-          </article>
+            </article>
 
-          <article class="news-card">
-            <div class="content">
-              <div class="meta">
-                <span>2026-04-04</span>
-                <span>ESPN Fixtures</span>
+            <article class="news-card">
+              <div class="content">
+                <div class="meta">
+                  <span>2026-03-17</span>
+                  <span>ESPN</span>
+                </div>
+                <a
+                  href="https://www.espn.com/soccer/match/_/gameId/401862647/real-madrid-manchester-city"
+                  target="_blank"
+                  rel="noreferrer"
+                  data-i18n="football.news.item2.title"
+                >
+                  UEFA UCL result: Man City 1-2 Real Madrid (agg 1-5)
+                </a>
+                <p style="color: var(--muted)" data-i18n="football.news.item2.body">
+                  ESPN match report lists Madrid's 2-1 away win at the Etihad, sealing qualification with a
+                  5-1 aggregate score.
+                </p>
               </div>
-              <a
-                href="https://www.espn.com/soccer/team/fixtures/_/id/86/real-madrid"
-                target="_blank"
-                rel="noreferrer"
-                data-i18n="football.news.item3.title"
-              >
-                Upcoming fixtures: Mallorca vs Real Madrid (Apr 4), then Bayern (Apr 7)
-              </a>
-              <p style="color: var(--muted)" data-i18n="football.news.item3.body">
-                ESPN fixtures list Mallorca away on April 4, 2026, followed by the UCL quarterfinal first leg
-                vs Bayern on April 7.
-              </p>
-            </div>
-          </article>
-        </div>
-      </section>
+            </article>
 
-      <section class="section glass">
-        <h2 class="section-title"><span data-i18n="football.ritual.title">Matchday Ritual</span></h2>
-        <p style="color: var(--muted); line-height: 1.7" data-i18n="football.ritual.body">
-          Weekend matchdays are for early line-up checks, tactical notes, and a late-night highlight replay.
-          Hala Madrid y nada más.
-        </p>
-      </section>
+            <article class="news-card">
+              <div class="content">
+                <div class="meta">
+                  <span>2026-04-04</span>
+                  <span>ESPN Fixtures</span>
+                </div>
+                <a
+                  href="https://www.espn.com/soccer/team/fixtures/_/id/86/real-madrid"
+                  target="_blank"
+                  rel="noreferrer"
+                  data-i18n="football.news.item3.title"
+                >
+                  Upcoming fixtures: Mallorca vs Real Madrid (Apr 4), then Bayern (Apr 7)
+                </a>
+                <p style="color: var(--muted)" data-i18n="football.news.item3.body">
+                  ESPN fixtures list Mallorca away on April 4, 2026, followed by the UCL quarterfinal first
+                  leg vs Bayern on April 7.
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section glass">
+          <h2 class="section-title"><span data-i18n="football.ritual.title">Matchday Ritual</span></h2>
+          <p style="color: var(--muted); line-height: 1.7" data-i18n="football.ritual.body">
+            Weekend matchdays are for early line-up checks, tactical notes, and a late-night highlight replay.
+            Hala Madrid y nada más.
+          </p>
+        </section>
+      </div>
     </main>
     <footer class="wrap">
       <span>© Jack Yu</span><a href="mailto:yrhrealmadrid@163.com">yrhrealmadrid@163.com</a>
     </footer>
 
-    <script src="../js/main.js?v=alpine1"></script>
+    <script src="../js/main.js?v=orbit1"></script>
+    <script src="../js/explore.js?v=orbit1"></script>
   </body>
 </html>

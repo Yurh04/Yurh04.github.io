@@ -227,7 +227,6 @@ h2 {
 }
 .stories,
 .news-grid,
-.football-dna-grid,
 .football-layout {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -289,10 +288,6 @@ footer.wrap {
   line-height: 1.75;
   max-width: 76ch;
 }
-.hero-subtitle {
-  font-size: 20px;
-  margin-bottom: 20px;
-}
 .section,
 .favorite-panel,
 .timeline {
@@ -300,9 +295,6 @@ footer.wrap {
   border-top: 1px solid var(--line);
   padding-top: 44px;
 }
-.about-split,
-.football-hero,
-.favorites-stage,
 .favorite-panel-ski,
 .favorite-panel-ronaldo,
 .favorite-panel-gaming {
@@ -311,55 +303,36 @@ footer.wrap {
   gap: 6%;
   align-items: center;
 }
-.about-football-panel,
-.stage-intro,
 .card,
 .latest-match-card,
-.news-card,
-.football-dna-card {
+.news-card {
   padding: 26px;
   background: var(--light);
   border-radius: 18px;
 }
-.about-crest-line,
-.about-grid,
-.favorites-tags,
 .badge-list,
 .quote-strip,
-.mini-stats,
-.hero-top,
 .meta {
   display: flex;
   gap: 10px;
   align-items: center;
   flex-wrap: wrap;
 }
-.about-crest-line img {
-  width: 28px;
-}
-.about-grid,
-.favorites-tags,
 .badge-list,
 .quote-strip,
-.mini-stats,
 .football-layout,
 .favorite-note-grid,
-.about-pitch-photo,
 .news-grid,
 .match-center,
 .standings-panel {
   margin-top: 22px;
 }
-.about-pitch-photo img,
-.football-banner img,
 .favorite-panel img,
-.stage-mosaic img,
 video {
   border-radius: 14px;
   width: 100%;
   object-fit: cover;
 }
-.about-pitch-photo,
 .card-header,
 .meta,
 .favorites-kicker {
@@ -376,19 +349,6 @@ video {
   padding: 6px 13px;
   border-radius: 30px;
   font-size: 14px;
-}
-.football-hero > div:last-child {
-  position: relative;
-}
-.football-crest {
-  position: absolute;
-  width: 52px;
-  top: 35px;
-  left: 20px;
-}
-.football-banner img {
-  aspect-ratio: 1.75;
-  object-position: center 25%;
 }
 .meta,
 .match-source,
@@ -412,8 +372,7 @@ video {
   gap: 26px;
 }
 .history-panel,
-.container section > *,
-.favorites-stage > * {
+.container section > * {
   min-width: 0;
 }
 .standings-panel,
@@ -460,25 +419,9 @@ td img {
   left: 0;
   top: 35px;
 }
-.hero-top {
-  justify-content: space-between;
-}
-.mini-stats {
-  gap: 24px;
-}
-.mini-stats span {
-  display: block;
-  font-size: 25px;
-  font-weight: 600;
-}
-.favorites-stage {
-  margin-top: 36px;
-}
-.stage-intro .pill,
 .favorite-copy > .pill {
   margin-bottom: 18px;
 }
-.stage-mosaic,
 .gaming-shots,
 .ronaldo-gallery,
 .stadium-grid,
@@ -488,24 +431,11 @@ td img {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
-.mosaic-card {
-  position: relative;
-}
-.mosaic-card img,
 .gaming-shot img,
 .ronaldo-gallery img,
 .stadium-grid img {
   height: 100%;
   aspect-ratio: 1.44;
-}
-.mosaic-card figcaption {
-  position: absolute;
-  bottom: 0;
-  padding: 25px 13px 10px;
-  width: 100%;
-  background: linear-gradient(transparent, #000c);
-  color: white;
-  border-radius: 14px;
 }
 .football-layout {
   grid-template-columns: 1fr 1.3fr;
@@ -673,16 +603,12 @@ td img {
     width: 90%;
   }
   .stories,
-  .news-grid,
-  .football-dna-grid {
+  .news-grid {
     gap: 16px;
   }
   .summit {
     background-position: 43% center;
   }
-  .about-split,
-  .football-hero,
-  .favorites-stage,
   .favorite-panel-ski,
   .favorite-panel-ronaldo,
   .favorite-panel-gaming,
@@ -691,8 +617,7 @@ td img {
     grid-template-columns: 100%;
     gap: 24px;
   }
-  .news-grid,
-  .football-dna-grid {
+  .news-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -814,15 +739,8 @@ td img {
     display: block;
     margin-bottom: 8px;
   }
-  .mini-stats {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    width: 100%;
-    margin: 0;
-  }
   .favorite-note-grid,
   .gaming-shots,
-  .stage-mosaic,
   .stadium-grid {
     grid-template-columns: 1fr;
   }
@@ -831,12 +749,9 @@ td img {
     margin-top: 32px;
     padding-top: 32px;
   }
-  .about-football-panel,
-  .stage-intro,
   .card,
   .latest-match-card,
-  .news-card,
-  .football-dna-card {
+  .news-card {
     padding: 18px;
   }
   #travel-map {
@@ -851,18 +766,6 @@ td img {
 .travel-card img {
   inset: 0;
 }
-@media (max-width: 680px) {
-  .stage-mosaic {
-    grid-row: 1;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .mosaic-card img {
-    aspect-ratio: 1;
-  }
-  .mosaic-card figcaption {
-    font-size: 13px;
-  }
-}
 .timeline-item h2 {
   font-size: clamp(21px, 2.1vw, 28px);
 }
@@ -875,10 +778,6 @@ td img {
 }
 #tennis {
   scroll-margin: 30px;
-}
-.favorites-tags a:hover {
-  background: var(--text);
-  color: white;
 }
 .map-wrap {
   scroll-margin: 16px;
@@ -1217,16 +1116,8 @@ html:has(#trip-viewer[open]) {
   gap: 14px;
   flex-wrap: wrap;
 }
-.trip-intro .hero-subtitle {
-  margin: 0;
-}
 .travel-card img:not([src]) {
   visibility: hidden;
-}
-@media (max-width: 680px) {
-  .trip-intro .hero-subtitle {
-    font-size: 16px;
-  }
 }
 
 /* Honor the theme saved by the previous version of the site. */
@@ -1263,7 +1154,7 @@ html:has(#trip-viewer[open]) {
   background: linear-gradient(115deg, #08182df2 20%, #08182d88 90%);
 }
 [data-theme="dark"] .bio { color: #dae5f4; }
-[data-theme="dark"] :is(.primary, .travel-tools button:hover, .favorites-tags a:hover, .stops button[aria-pressed="true"], .stops button:hover, .trip-pager button:enabled:hover) { color: #101d32; }
+[data-theme="dark"] :is(.primary, .travel-tools button:hover, .stops button[aria-pressed="true"], .stops button:hover, .trip-pager button:enabled:hover) { color: #101d32; }
 [data-theme="dark"] .primary:hover { background: #c7d9f0; }
 [data-theme="dark"] :is(.trip-pager button, .stops button, #year-filter, nav.open) {
   background-color: var(--light);
@@ -1282,4 +1173,595 @@ html:has(#trip-viewer[open]) {
 @media (max-width: 360px) {
   .theme-toggle { width: 34px; margin-right: 2px; }
   .bar .menu { margin-left: 2px; }
+}
+
+/* Interior pages share the home page's transparent navigation and horizon. */
+body:has(.vista) header {
+  position: absolute;
+  inset: 0 0 auto;
+  border: 0;
+}
+.vista {
+  --sky: 237, 244, 251;
+  --veil: linear-gradient(
+    90deg,
+    rgba(var(--sky), 1) 25%,
+    rgba(var(--sky), 0.96) 36%,
+    rgba(var(--sky), 0.74) 49%,
+    transparent 74%
+  );
+  --haze: linear-gradient(rgba(var(--sky), 0.98), rgba(var(--sky), 0.76) 18%, transparent 57%);
+  --dim: linear-gradient(transparent, transparent);
+  --art-size: cover;
+  --position: 50% 55%;
+  --mobile-x: 74%;
+  background:
+    var(--veil),
+    var(--haze),
+    var(--dim),
+    var(--art) var(--position) / var(--art-size) no-repeat,
+    rgb(var(--sky));
+  display: flex;
+  min-height: clamp(382px, 30vw, 530px);
+  padding: 125px 0 55px;
+}
+.vista-about {
+  --art: url(../assets/web/beijing.webp);
+  --position: 80% center;
+  --mobile-x: 94%;
+  --haze: linear-gradient(rgba(var(--sky), 0.18), transparent);
+  min-height: clamp(490px, 37vw, 690px);
+}
+.vista-devlog {
+  --art: url(../assets/web/signal.svg);
+  --art-size: max(76%, 720px) auto;
+  --position: right center;
+}
+.vista-travel {
+  --art: url(../assets/web/tokyo.webp);
+  --position: center 29%;
+}
+.vista-football {
+  --art: url(../assets/web/ronaldo-madrid.webp);
+  --haze: linear-gradient(rgba(var(--sky), 0.98), rgba(var(--sky), 0.72) 15%, transparent 40%);
+  --position: right 15%;
+  --art-size: 56% auto;
+  --veil: linear-gradient(90deg, rgb(var(--sky)) 44%, rgba(var(--sky), 0.86) 48%, transparent 60%);
+}
+.vista-favorites {
+  --art: url(../assets/web/alpine.webp);
+  --position: center 72%;
+  --haze: linear-gradient(rgba(var(--sky), 0.7), transparent 38%);
+}
+.vista h1 {
+  font-size: clamp(58px, 6.15vw, 102px);
+  margin: 17px 0 18px -0.04em;
+  letter-spacing: -0.055em;
+}
+.vista h1 b {
+  color: var(--orange);
+}
+.vista .bio {
+  max-width: min(29em, 44vw);
+  font-size: clamp(16px, 1.3vw, 20px);
+  text-wrap: pretty;
+}
+.vista-about h1 {
+  font-size: clamp(44px, 5.15vw, 90px);
+}
+.vista-about .bio {
+  max-width: min(27em, 45vw);
+}
+[data-theme="dark"] .vista {
+  --sky: 10, 24, 43;
+  --dim: linear-gradient(#07183155, #07183155);
+}
+[data-theme="dark"] :is(.vista-about, .vista-favorites) {
+  --haze: linear-gradient(rgba(var(--sky), 0.87), transparent 56%);
+}
+.downtime {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7%;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  margin-top: 64px;
+  padding-top: 56px;
+}
+.downtime p {
+  margin-top: 18px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+.downtime .contacts {
+  margin-top: 14px;
+  gap: 24px;
+  font-weight: 500;
+}
+.downtime .contacts a {
+  gap: 8px;
+}
+.journal,
+.madrid,
+.atlas,
+.hobbies {
+  padding-top: 40px;
+}
+.journal .timeline,
+.madrid > .section:first-child {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.journal article:first-child {
+  padding-top: 8px;
+}
+.journal article:first-child .timeline-date {
+  top: 10px;
+}
+.journal article {
+  scroll-margin: 32px;
+}
+.atlas .trip-intro h2 {
+  margin: 0;
+}
+.atlas .trip-intro {
+  margin-bottom: 20px;
+}
+.hobbies {
+  padding-top: 0;
+}
+.chapters {
+  display: flex;
+  gap: 12px 32px;
+  padding: 24px 0;
+  flex-wrap: wrap;
+  font-weight: 500;
+}
+.chapters a:hover {
+  color: var(--orange);
+}
+.hobbies .favorite-panel {
+  scroll-margin: 16px;
+}
+.hobbies #tennis {
+  margin: 0;
+}
+@media (min-width: 681px) and (max-width: 1080px) {
+  .vista-football {
+    --art-size: auto 100%;
+    --position: 44vw center;
+    --veil: linear-gradient(90deg, rgb(var(--sky)) 44%, rgba(var(--sky), 0.8) 50%, transparent 69%);
+  }
+  .vista-football h1 {
+    font-size: 6.25vw;
+  }
+}
+@media (max-width: 680px) {
+  .vista {
+    --art-size: auto 58vw;
+    --position: var(--mobile-x) bottom;
+    --veil: linear-gradient(rgb(var(--sky)) calc(100% - 56vw), transparent calc(100% - 23vw));
+    --haze: linear-gradient(transparent, transparent);
+    min-height: 0;
+    padding: 104px 0 46vw;
+  }
+  .vista-devlog,
+  .vista-travel,
+  .vista-football {
+    --art-size: 100% auto;
+  }
+  .vista-football {
+    --position: center calc(100% + 12vw);
+    padding-bottom: 50vw;
+  }
+
+  .vista-travel {
+    --position: center calc(100% + 12vw);
+  }
+  .vista h1 {
+    font-size: clamp(40px, 11.5vw, 64px);
+    margin: 12px 0;
+  }
+  .vista-about h1 {
+    font-size: clamp(34px, 10vw, 60px);
+  }
+  .vista .bio {
+    max-width: 100%;
+    font-size: 15px;
+  }
+  .downtime {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 36px;
+    padding-top: 32px;
+  }
+  .journal,
+  .madrid,
+  .atlas {
+    padding-top: 28px;
+  }
+  .chapters {
+    gap: 12px 18px;
+    font-size: 14px;
+    padding: 20px 0;
+  }
+  .hobbies #tennis {
+    padding-top: 26px;
+  }
+  .atlas .trip-intro h2 {
+    font-size: 23px;
+  }
+}
+/* Search and interactive horizons */
+.finder-toggle {
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+  width: 38px;
+  height: 40px;
+}
+.bar .theme-toggle {
+  margin-left: 0;
+}
+.finder-toggle:hover,
+.theme-toggle:hover {
+  color: var(--orange);
+}
+.finder {
+  margin: 12vh auto 0;
+  width: min(92%, 550px);
+  border: 1px solid var(--line);
+  color: var(--text);
+  background: white;
+  box-shadow: 0 32px 110px #03193055;
+  border-radius: 22px;
+}
+[data-theme="dark"] .finder {
+  background: #0c1626;
+}
+.finder::backdrop {
+  background: #06183380;
+  backdrop-filter: blur(7px);
+}
+.finder-bar {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding: 14px 18px;
+  gap: 10px;
+}
+.finder-bar input {
+  background: none;
+  font: inherit;
+  font-size: 17px;
+  color: inherit;
+  flex: 1;
+  border: 0;
+  min-width: 0;
+  outline: none;
+}
+.finder-bar button {
+  font-size: 24px;
+  width: 36px;
+}
+.finder-list {
+  padding: 10px;
+  max-height: 50dvh;
+  overflow: auto;
+}
+.finder-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+}
+.finder-list :is(.current, a:hover) {
+  background: var(--light);
+  box-shadow: inset 3px 0 var(--orange);
+}
+.finder-list small,
+.finder-hint {
+  color: var(--muted);
+}
+.finder-hint {
+  font-size: 13px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--line);
+  white-space: pre;
+}
+body:has(.finder[open]) {
+  overflow: hidden;
+}
+@media (max-width: 390px) {
+  .finder-toggle,
+  .bar .theme-toggle {
+    width: 32px;
+    margin-right: 0;
+  }
+  .bar .menu {
+    margin-left: 2px;
+  }
+  .bar .lang-toggle {
+    width: 62px;
+  }
+  .bar .brand {
+    font-size: 18px;
+    gap: 4px;
+  }
+  .bar .brand img {
+    width: 29px;
+  }
+}
+:is(.summit, .vista) {
+  position: relative;
+  isolation: isolate;
+}
+:is(.summit, .vista)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(circle at var(--x, 75%) var(--y, 45%), #46cbff36, transparent 225px),
+    radial-gradient(circle, #318aba99 1px, transparent 1.3px) center / 22px 22px;
+  mask-image: radial-gradient(circle at var(--x, 75%) var(--y, 45%), black, transparent 260px);
+}
+[data-theme="dark"] :is(.summit, .vista)::after {
+  filter: brightness(1.7);
+}
+:is(.summit, .vista) .location i {
+  box-shadow:
+    0 0 0 5px #ff641e20,
+    0 0 16px #ff653c88;
+}
+.story {
+  scroll-margin: 30px;
+}
+.story:target .cover {
+  outline: 3px solid var(--orange);
+  outline-offset: 4px;
+}
+.vista-travel {
+  min-height: clamp(440px, 35vw, 620px);
+}
+.orbit {
+  position: absolute;
+  left: 55%;
+  width: 36%;
+  height: 42%;
+  top: 37%;
+  color: white;
+}
+.orbit svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: #ecffffe6;
+  stroke-width: 1.4px;
+  filter: drop-shadow(0 1px 2px #113760aa);
+}
+.orbit .comet {
+  stroke: #bfffff;
+  stroke-width: 4;
+  stroke-dasharray: 6 94;
+  filter: drop-shadow(0 0 4px #28deff);
+}
+.orbit button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 42px;
+  height: 42px;
+  font-weight: 600;
+  white-space: nowrap;
+  font-size: 14px;
+  text-shadow:
+    0 1px 6px #042446,
+    0 0 3px #0b294c;
+  line-height: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 40px;
+}
+.orbit button::before,
+.orbit button::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+.orbit button::before {
+  background: #9cffff;
+  border: 2px solid white;
+  box-shadow:
+    0 0 4px #1367a9,
+    0 0 12px #35e4ff;
+  width: 8px;
+  height: 8px;
+}
+.orbit button:is([aria-pressed="true"], :hover)::before {
+  background: var(--orange);
+  width: 12px;
+  height: 12px;
+}
+.orbit button:is([aria-pressed="true"], :hover)::after {
+  width: 29px;
+  height: 29px;
+  border: 1px solid white;
+  box-shadow: 0 0 10px #fff7;
+}
+.flight-controls {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  margin-top: 28px;
+  padding: 5px;
+  border: 1px solid #b0d6e9;
+  border-radius: 35px;
+  color: #fff;
+  background: linear-gradient(115deg, #10213a, #143553);
+  box-shadow: 0 8px 25px #13365526;
+}
+.flight-controls button {
+  border-radius: 50%;
+  font-size: 20px;
+  width: 44px;
+  height: 44px;
+  background: #ffffff12;
+}
+.flight-controls button:hover {
+  background: #ffffff32;
+}
+#open-city {
+  display: grid;
+  text-align: center;
+  padding: 2px 8px;
+  min-width: 156px;
+}
+#open-city:hover {
+  color: #85faff;
+}
+#open-city span {
+  font: 11px/1.5 var(--mono);
+  color: #91e8ff;
+  white-space: pre;
+}
+#travel-map {
+  background-color: #081a31;
+  background-image:
+    linear-gradient(#70d6ff0f 1px, transparent 1px), linear-gradient(90deg, #70d6ff0f 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+#travel-map .city-preview {
+  background: #0a233e;
+  color: #fff;
+  padding: 6px;
+  border: 1px solid #75ccedab;
+  border-radius: 12px;
+}
+.city-preview img {
+  width: 132px;
+  height: 74px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 4px;
+}
+#travel-map .city-preview::before {
+  display: none;
+}
+@media (max-width: 680px) {
+  .vista-travel {
+    padding-bottom: 56vw;
+    min-height: 0;
+    --position: center bottom;
+    --art-size: cover;
+    --veil: linear-gradient(rgb(var(--sky)) calc(100% - 62vw), transparent calc(100% - 33vw));
+  }
+  .vista-travel .flight-controls {
+    margin-top: 18px;
+  }
+  .orbit {
+    left: 12%;
+    width: 76%;
+    top: auto;
+    bottom: 11vw;
+    height: 31vw;
+  }
+  .orbit button {
+    font-size: 12px;
+  }
+  .orbit button:last-child {
+    justify-content: flex-end;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .orbit .comet {
+    animation: flight 5s linear infinite;
+  }
+  @keyframes flight {
+    to {
+      stroke-dashoffset: -100;
+    }
+  }
+  .orbit button[aria-pressed="true"]::after {
+    animation: beacon 2.4s ease-out infinite;
+  }
+  @keyframes beacon {
+    to {
+      opacity: 0;
+      width: 54px;
+      height: 54px;
+    }
+  }
+  .story,
+  .travel-card {
+    transition:
+      transform 0.26s,
+      box-shadow 0.26s;
+  }
+  .story:hover {
+    transform: translateY(-5px);
+  }
+  .finder[open] {
+    animation: reveal 0.18s ease-out;
+  }
+  #gallery img {
+    animation: reveal 0.35s ease-out;
+  }
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+}
+
+.constellation {
+  position: absolute;
+  top: 21%;
+  right: 9%;
+  width: 39%;
+  pointer-events: none;
+  color: #246391;
+  opacity: 0.42;
+  transition: opacity 0.3s;
+}
+.constellation path {
+  stroke: currentColor;
+  stroke-width: 0.85;
+  fill: none;
+}
+.constellation circle {
+  fill: white;
+  stroke: currentColor;
+  filter: drop-shadow(0 0 4px #3ed6ff);
+}
+.constellation .rays {
+  stroke-width: 1.3;
+  stroke-dasharray: 3 4;
+}
+[data-theme="dark"] .constellation,
+:is(.vista-devlog, .vista-football) .constellation {
+  color: #a8edff;
+  opacity: 0.64;
+}
+@media (hover: hover) {
+  .constellation:has(.rays[d^="M"]) { opacity: 1; }
+}
+@media (max-width: 680px) {
+  .constellation {
+    top: auto;
+    bottom: 14vw;
+    width: 67%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .constellation .rays { display: none; }
 }

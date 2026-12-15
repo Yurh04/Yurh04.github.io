@@ -74,7 +74,7 @@ if (mapContainer && window.L) {
             return {
               color: isVisited ? "#72bbb9" : "rgba(255,255,255,0.12)",
               weight: isVisited ? 1.2 : 0.6,
-              fillColor: isVisited ? "#337477" : "#30465e",
+              fillColor: isVisited ? "#16516b" : "#193453",
               fillOpacity: isVisited ? 0.88 : 0.7,
             };
           },
@@ -153,7 +153,7 @@ if (mapContainer && window.L) {
       bounds.push(end);
       if (group.some(({ trip }) => trip.route[0].name === point.name))
         L.polyline([start, end], {
-          color: "#72e5d3",
+          color: "#62e8ff",
           weight: 1.6,
           opacity: 0.42,
           dashArray: "5 7",
@@ -167,15 +167,27 @@ if (mapContainer && window.L) {
         links.append(link, document.createElement("br"));
       }
       const dot = L.circleMarker(end, {
-        radius: 6,
+        radius: 5,
         color: "#b8e4ff",
         weight: 1,
-        fillColor: "#298cfa",
+        fillColor: "#00aacf",
         fillOpacity: 1,
       }).addTo(layer);
       if (group.length === 1) {
         const { trip } = group[0];
-        dot.bindTooltip(stopName(point)).on("click", () => navigate(trip, true, trip.route.indexOf(point)));
+        dot
+          .bindTooltip(
+            () => {
+              const preview = document.createElement("div");
+              const img = new Image();
+              img.alt = "";
+              img.src = "../assets/travel/" + slug(point) + "-1.webp";
+              preview.append(img, stopName(point) + " · " + trip.year);
+              return preview;
+            },
+            { className: "city-preview", direction: "auto" },
+          )
+          .on("click", () => navigate(trip, true, trip.route.indexOf(point)));
       } else dot.bindPopup(links);
     }
     L.circleMarker(start, { radius: 7, color: "#5de4c7", fillOpacity: 1 })
@@ -187,6 +199,59 @@ if (mapContainer && window.L) {
   const currentStop = () => selected.route[station];
   const photoPath = (i) => "../assets/travel/" + slug(currentStop()) + "-" + (i + 1) + ".webp";
   const textFor = (item) => local(item.en, item.zh);
+  // Featured stops link to the same routes and photo credits as the archive.
+  const hero = $(".vista-travel");
+  const featured = ["Tokyo", "Nha Trang", "Spiez", "Paris", "San Francisco"].map((name) => {
+    const trip = trips.find((t) => t.route.some((p) => p.name === name));
+    const index = trip.route.findIndex((p) => p.name === name);
+    return { trip, index, point: trip.route[index] };
+  });
+  const cityLink = $("#open-city");
+  let city = 0;
+  const pins = featured.map(({ point }, i) => {
+    const button = document.createElement("button");
+    const u = i / (featured.length - 1);
+    button.style.left = 100 * u + "%";
+    button.style.top = (160 - 480 * u + 460 * u * u) / 2 + "%";
+    button.onclick = () => previewCity(i);
+    $(".orbit").append(button);
+    return button;
+  });
+  function previewCity(i) {
+    city = (i + featured.length) % featured.length;
+    const { trip, point, index } = featured[city];
+    pins.forEach((button, j) => {
+      button.title = stopName(featured[j].point);
+      button.setAttribute("aria-label", button.title);
+      button.setAttribute("aria-pressed", String(j === city));
+      button.textContent = j === city ? button.title : "";
+    });
+    const file = city ? "travel/" + slug(point) + "-1.webp" : "web/tokyo.webp";
+    hero.style.setProperty("--art", 'url("../assets/' + file + '")');
+    cityLink.href = hashFor(trip, index);
+    cityLink.querySelector("strong").textContent = stopName(point) + " ↗";
+    cityLink.querySelector("span").textContent =
+      Math.abs(point.lat).toFixed(2) +
+      "°" +
+      (point.lat < 0 ? "S" : "N") +
+      "  " +
+      Math.abs(point.lon).toFixed(2) +
+      "°" +
+      (point.lon < 0 ? "W" : "E");
+    $("#prev-city").setAttribute("aria-label", local("Previous destination", "上一个目的地"));
+    $("#next-city").setAttribute("aria-label", local("Next destination", "下一个目的地"));
+  }
+  $("#prev-city").onclick = () => previewCity(city - 1);
+  $("#next-city").onclick = () => previewCity(city + 1);
+  cityLink.onclick = (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    const { trip, index } = featured[city];
+    navigate(trip, true, index);
+  };
+  previewCity(0);
+  window.addEventListener("languagechange", () => previewCity(city));
+
   function drawMap() {
     if (mapPanel.hidden) return;
     loadOutline();

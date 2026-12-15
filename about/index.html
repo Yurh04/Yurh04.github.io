@@ -7,7 +7,7 @@
     <meta name="description" content="My background, engineering interests and life on the pitch." />
     <link rel="icon" href="../assets/peak.svg" type="image/svg+xml" />
     <script src="../js/theme-init.js"></script>
-    <link rel="stylesheet" href="../css/style.css?v=alpine1" />
+    <link rel="stylesheet" href="../css/style.css?v=orbit1" />
   </head>
   <body data-title-key="title.about">
     <header>
@@ -22,9 +22,21 @@
           ><a href="../favorites/" data-i18n="common.nav.favorites">Favorites</a>
         </nav>
         <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <svg
+            width="19"
+            height="19"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
             <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z" />
-            <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+            <g class="sun">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+            </g>
           </svg>
         </button>
         <button class="lang-toggle" type="button" aria-label="Switch language">
@@ -68,80 +80,141 @@
       </div>
     </header>
 
-    <main class="container">
-      <section class="glass">
-        <div class="about-split">
-          <div>
-            <h1 class="hero-title" data-i18n="about.hero.title">About Me</h1>
-            <p class="hero-subtitle" data-i18n="about.hero.subtitle">
-              Independent developer · Software Engineering at Beihang
-            </p>
-            <p style="color: var(--muted); line-height: 1.7" data-i18n="about.hero.body">
-              I’m Jack Yu. I build Mac apps to solve everyday problems and work with teammates on an AI
-              football platform. Away from my desk, you’ll find me on a football pitch, a tennis court or a
-              ski slope.
-            </p>
-            <div class="about-grid">
-              <div class="chip" data-i18n="about.chip.python">Python</div>
-              <div class="chip" data-i18n="about.chip.cpp">C++</div>
-              <div class="chip" data-i18n="about.chip.ai">AI / ML</div>
-              <div class="chip" data-i18n="about.chip.cm">CM · Playmaker</div>
-              <div class="chip" data-i18n="about.chip.madrid">Real Madrid</div>
-              <div class="chip" data-i18n="about.chip.press">High Press Mindset</div>
-            </div>
+    <main>
+      <section class="vista vista-about">
+        <div class="wrap">
+          <div class="location">
+            <i></i><span data-i18n="index.location">Beijing, China</span><time id="clock"></time>
           </div>
-          <div class="about-football-panel">
-            <div class="about-crest-line">
-              <img
-                src="https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg"
-                alt="Real Madrid crest"
-                loading="lazy"
-              />
-              <span data-i18n="about.panel.hala">Hala Madrid</span>
-            </div>
-            <div class="about-pitch-photo">
-              <img src="../assets/midfield-board.svg" alt="Midfield tactical board" loading="lazy" />
-            </div>
-            <div class="about-midfield-notes">
-              <h3 data-i18n="about.panel.title">Midfield Profile</h3>
-              <p data-i18n="about.panel.body">
-                Preferred role: central midfielder. I focus on progressive passing, tempo control, and
-                covering transition lanes.
-              </p>
-            </div>
+          <h1><span data-i18n="about.hero.title">Hi, I’m Jack</span><b aria-hidden="true">.</b></h1>
+          <p class="bio" data-i18n="about.hero.body">
+            I’m an independent developer studying software engineering at Beihang University. I build Mac
+            apps, work on AI for football and follow autonomous driving.
+          </p>
+          <div class="contacts">
+            <a class="primary" href="mailto:yrhrealmadrid@163.com"
+              ><span data-i18n="about.contact">Email me</span
+              ><svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 12h16m-7-7 7 7-7 7" /></svg></a
+            ><a href="https://github.com/Yurh04" aria-label="GitHub">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.74.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.36-3.37-1.36-.46-1.2-1.12-1.52-1.12-1.52-.92-.65.07-.63.07-.63 1.02.07 1.55 1.08 1.55 1.08.9 1.58 2.36 1.12 2.94.86.09-.67.35-1.12.64-1.38-2.22-.26-4.55-1.14-4.55-5.08 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.03a9.3 9.3 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.95-2.34 4.82-4.57 5.07.36.32.68.96.68 1.94 0 1.4-.01 2.53-.01 2.87 0 .27.18.6.69.49 3.96-1.36 6.83-5.2 6.83-9.74C22 6.58 17.52 2 12 2Z"
+                  fill="currentColor"
+                />
+              </svg>
+            </a>
           </div>
         </div>
       </section>
-
-      <section class="section glass">
-        <h2 class="section-title"><span data-i18n="about.focus.title">Focus Areas</span></h2>
-        <p style="color: var(--muted); line-height: 1.7" data-i18n="about.focus.body">
-          Working on perception pipelines, high-quality datasets, and efficient model training. I'm especially
-          interested in bridging research ideas into production-grade autonomy systems.
-        </p>
+      <section class="wrap explore">
+        <div class="heading">
+          <h2 data-i18n="about.projects">Selected projects</h2>
+          <a href="../devlog/"
+            ><span data-i18n="about.notes">Dev notes</span
+            ><svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+          ></a>
+        </div>
+        <div class="stories">
+          <a id="veymos" class="story" href="../devlog/#veymos"
+            ><div class="cover"><img src="../assets/web/veymos.svg" alt="" /></div>
+            <h3>
+              Veymos<svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 12h16m-7-7 7 7-7 7" />
+              </svg>
+            </h3>
+            <p data-i18n="about.veymos">
+              An AI football assistant I build with my teammates. It remembers your club and looks up the next
+              fixture when you ask.
+            </p></a
+          ><a id="clipstack" class="story" href="https://github.com/Yurh04/clipstack"
+            ><div class="cover"><img src="../assets/web/clip.svg" alt="" /></div>
+            <h3>
+              ClipStack<svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 12h16m-7-7 7 7-7 7" />
+              </svg>
+            </h3>
+            <p data-i18n="about.clip">
+              A Mac clipboard with a shortcut for history, one click to copy and a double-click to preview.
+            </p></a
+          ><a id="spacepilot" class="story" href="https://github.com/Yurh04/SpacePilot"
+            ><div class="cover"><img src="../assets/web/space.svg" alt="" /></div>
+            <h3>
+              SpacePilot<svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 12h16m-7-7 7 7-7 7" />
+              </svg>
+            </h3>
+            <p data-i18n="about.space">
+              A Mac storage tool that shows which files take up space and lets you review them before cleanup.
+            </p></a
+          >
+        </div>
       </section>
-
-      <section class="section glass">
-        <h2 class="section-title"><span data-i18n="about.dna.title">Football DNA</span></h2>
-        <div class="football-dna-grid">
-          <article class="football-dna-card">
-            <h3 data-i18n="about.dna.club.title">Club Identity</h3>
-            <p data-i18n="about.dna.club.body">
-              Real Madrid supporter, inspired by elite standards and composure under pressure.
-            </p>
-          </article>
-          <article class="football-dna-card">
-            <h3 data-i18n="about.dna.pitch.title">On-Pitch Style</h3>
-            <p data-i18n="about.dna.pitch.body">
-              Central midfield role with quick scanning, line-breaking passes, and compact positioning.
-            </p>
-          </article>
-          <article class="football-dna-card">
-            <h3 data-i18n="about.dna.engineering.title">Engineering Parallel</h3>
-            <p data-i18n="about.dna.engineering.body">
-              Build systems like match control: clear structure, fast transitions, and resilient execution.
-            </p>
-          </article>
+      <section class="wrap downtime">
+        <a href="../travel/" class="cover"
+          ><img loading="lazy" src="../assets/web/tokyo.webp" data-i18n-alt="about.album" alt="Travel albums"
+        /></a>
+        <div>
+          <h2 data-i18n="about.life">Off the clock</h2>
+          <p data-i18n="about.play">
+            I play football and tennis. I’ll happily watch a Madrid match or replay an Alcaraz drop shot. In
+            winter, I head for the slopes.
+          </p>
+          <div class="contacts">
+            <a href="../favorites/"><span data-i18n="about.likes">My favorites</span> ↗</a
+            ><a href="../travel/"><span data-i18n="about.album">Travel albums</span> ↗</a>
+          </div>
         </div>
       </section>
     </main>
@@ -149,6 +222,7 @@
       <span>© Jack Yu</span><a href="mailto:yrhrealmadrid@163.com">yrhrealmadrid@163.com</a>
     </footer>
 
-    <script src="../js/main.js?v=alpine1"></script>
+    <script src="../js/main.js?v=orbit1"></script>
+    <script src="../js/explore.js?v=orbit1"></script>
   </body>
 </html>

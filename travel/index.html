@@ -7,7 +7,7 @@
     <meta name="description" content="Explore my trips from Beijing on an interactive map." />
     <link rel="icon" href="../assets/peak.svg" type="image/svg+xml" />
     <script src="../js/theme-init.js"></script>
-    <link rel="stylesheet" href="../css/style.css?v=alpine1" />
+    <link rel="stylesheet" href="../css/style.css?v=orbit1" />
     <link
       rel="stylesheet"
       href="../assets/leaflet/leaflet.css"
@@ -28,9 +28,21 @@
           ><a href="../favorites/" data-i18n="common.nav.favorites">Favorites</a>
         </nav>
         <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <svg
+            width="19"
+            height="19"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
             <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z" />
-            <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+            <g class="sun">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+            </g>
           </svg>
         </button>
         <button class="lang-toggle" type="button" aria-label="Switch language">
@@ -74,14 +86,30 @@
       </div>
     </header>
 
-    <main class="container">
-      <section class="glass">
-        <h1 class="hero-title" data-i18n="travel.hero.title">Travel Gallery</h1>
-        <div class="trip-intro">
-          <p class="hero-subtitle" data-i18n="travel.hero.subtitle">
+    <main>
+      <section class="vista vista-travel">
+        <div class="wrap">
+          <div class="location"><i></i>Travel journal</div>
+          <h1><span data-i18n="travel.hero.title">Travel Gallery</span><b aria-hidden="true">.</b></h1>
+          <p class="bio" data-i18n="travel.hero.subtitle">
             From Beijing to the world. Open a stop to explore its photos and story.
           </p>
-
+          <div class="flight-controls">
+            <button id="prev-city">←</button>
+            <a id="open-city" aria-live="polite"><strong></strong><span></span></a>
+            <button id="next-city">→</button>
+          </div>
+        </div>
+        <div class="orbit">
+          <svg viewBox="0 0 500 200" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 160 Q250 -80 500 140" />
+            <path d="M0 160 Q250 -80 500 140" class="comet" pathLength="100" />
+          </svg>
+        </div>
+      </section>
+      <section class="container atlas">
+        <div class="trip-intro">
+          <h2 data-i18n="travel.map">Route map</h2>
           <div class="travel-tools">
             <button id="toggle-map" aria-controls="map-panel" aria-expanded="true"></button
             ><button id="reset-map" data-i18n="travel.reset" hidden>All trips</button>
@@ -516,8 +544,9 @@
       integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
       crossorigin=""
     ></script>
-    <script src="../js/main.js?v=alpine1"></script>
+    <script src="../js/main.js?v=orbit1"></script>
     <script src="../js/places.js"></script>
-    <script src="../js/travel.js"></script>
+    <script src="../js/travel.js?v=orbit1"></script>
+    <script src="../js/explore.js?v=orbit1"></script>
   </body>
 </html>
