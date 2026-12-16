@@ -7,7 +7,7 @@
     <meta name="description" content="My background, engineering interests and life on the pitch." />
     <link rel="icon" href="../assets/peak.svg" type="image/svg+xml" />
     <script src="../js/theme-init.js"></script>
-    <link rel="stylesheet" href="../css/style.css?v=orbit1" />
+    <link rel="stylesheet" href="../css/style.css?v=veymos1" />
   </head>
   <body data-title-key="title.about">
     <header>
@@ -137,28 +137,20 @@
           ></a>
         </div>
         <div class="stories">
-          <a id="veymos" class="story" href="../devlog/#veymos"
-            ><div class="cover"><img src="../assets/web/veymos.svg" alt="" /></div>
-            <h3>
-              Veymos<svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M4 12h16m-7-7 7 7-7 7" />
-              </svg>
-            </h3>
-            <p data-i18n="about.veymos">
-              An AI football assistant I build with my teammates. It remembers your club and looks up the next
-              fixture when you ask.
-            </p></a
-          ><a id="clipstack" class="story" href="https://github.com/Yurh04/clipstack"
+          <article id="veymos" class="story">
+            <button class="cover v-preview" aria-haspopup="dialog" aria-controls="v-viewer">
+              <img src="../assets/web/veymos-1440.webp" alt="" />
+              <img src="../assets/web/veymos-390.webp" alt="" />
+              <span data-i18n="vey.preview">View demo ↗</span>
+            </button>
+            <h3><a href="https://veymosport.cn/" target="_blank" rel="noopener noreferrer">Veymos <span>↗</span></a></h3>
+            <p data-i18n="about.veymos">An AI football assistant I build with my teammates. It remembers your club and looks up the next fixture when you ask.</p>
+            <div class="v-links">
+              <a href="https://veymosport.cn/" target="_blank" rel="noopener noreferrer">veymosport.cn ↗</a>
+              <a href="../devlog/#veymos" data-i18n="about.notes">Dev notes</a>
+            </div>
+          </article>
+          <a id="clipstack" class="story" href="https://github.com/Yurh04/clipstack"
             ><div class="cover"><img src="../assets/web/clip.svg" alt="" /></div>
             <h3>
               ClipStack<svg
@@ -217,12 +209,28 @@
           </div>
         </div>
       </section>
+      <dialog id="v-viewer" aria-labelledby="v-title">
+        <div class="v-toolbar">
+          <strong id="v-title" data-i18n="vey.title">Veymos · Match Center</strong>
+          <div>
+            <button data-device="1440" data-i18n="vey.desktop">Desktop</button>
+            <button data-device="390" data-i18n="vey.mobile">Mobile</button>
+          </div>
+          <form method="dialog"><button data-i18n-aria-label="vey.close" aria-label="Close">×</button></form>
+        </div>
+        <img data-i18n-alt="vey.alt" alt="Veymos match center demo" />
+        <div class="v-links">
+          <span data-i18n="vey.demo">Preview with sample data</span>
+          <a href="https://veymosport.cn/" target="_blank" rel="noopener noreferrer">veymosport.cn ↗</a>
+        </div>
+      </dialog>
     </main>
     <footer class="wrap">
       <span>© Jack Yu</span><a href="mailto:yrhrealmadrid@163.com">yrhrealmadrid@163.com</a>
     </footer>
 
-    <script src="../js/main.js?v=orbit1"></script>
-    <script src="../js/explore.js?v=orbit1"></script>
+    <script src="../js/main.js?v=veymos1"></script>
+    <script src="../js/explore.js?v=veymos1"></script>
+    <script src="../js/veymos.js"></script>
   </body>
 </html>

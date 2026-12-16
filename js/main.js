@@ -1,5 +1,12 @@
 const TRANSLATIONS = {
   en: {
+    "vey.preview": "View demo ⤢",
+    "vey.title": "Veymos · Match Center",
+    "vey.desktop": "Desktop",
+    "vey.mobile": "Mobile",
+    "vey.close": "Close preview",
+    "vey.alt": "Veymos match center demo",
+    "vey.demo": "Preview with sample data",
     "favorites.tag.tennis": "Tennis",
     "favorites.tennis.title": "Carlos Alcaraz and the drop shot",
     "favorites.tennis.body":
@@ -154,6 +161,13 @@ const TRANSLATIONS = {
     "travel.hero.subtitle": "From Beijing to the world. Open a stop to explore its photos and story.",
   },
   zh: {
+    "vey.preview": "放大预览 ⤢",
+    "vey.title": "Veymos · 比赛中心",
+    "vey.desktop": "桌面版",
+    "vey.mobile": "手机版",
+    "vey.close": "关闭预览",
+    "vey.alt": "Veymos 比赛中心演示截图",
+    "vey.demo": "界面预览 · 演示数据",
     "favorites.tag.tennis": "网球",
     "favorites.tennis.title": "阿尔卡拉斯和他的小球",
     "favorites.tennis.body":
