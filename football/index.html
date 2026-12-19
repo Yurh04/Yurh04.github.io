@@ -4,10 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Football | Jack Yu</title>
-    <meta name="description" content="Real Madrid fixtures, results and matchday notes." />
+    <meta name="description" content="Real Madrid player photos, fixtures, results and matchday notes." />
     <link rel="icon" href="../assets/peak.svg" type="image/svg+xml" />
     <script src="../js/theme-init.js"></script>
     <link rel="stylesheet" href="../css/style.css?v=orbit1" />
+    <link rel="stylesheet" href="../css/wall.css?v=space2" />
   </head>
   <body data-title-key="title.football">
     <header>
@@ -86,9 +87,88 @@
           <div class="location"><i></i>Real Madrid CF</div>
           <h1><span data-i18n="football.hero.title">Hala Madrid</span><b aria-hidden="true">.</b></h1>
           <p class="bio" data-i18n="football.hero.body">
-            I’m a die-hard Madridista. This page collects the latest Real Madrid updates, fixtures, and match
-            headlines, plus a few personal notes.
+            I support Real Madrid and play in midfield. Open a poster for the full photo, or scroll down for
+            fixtures, results and my match notes.
           </p>
+        </div>
+      </section>
+      <section id="players" aria-labelledby="players-title">
+        <canvas aria-hidden="true" class="wall-sky"></canvas>
+        <div class="wrap">
+          <div class="wall-head">
+            <h2 id="players-title" data-i18n="wall.title">Madrid poster wall</h2>
+            <div class="wall-filters" role="group" aria-labelledby="players-title">
+              <button data-role="all" aria-pressed="true" data-i18n="wall.all">All</button>
+              <button data-role="fw" aria-pressed="false" data-i18n="wall.fw">Forwards</button>
+              <button data-role="mf" aria-pressed="false" data-i18n="wall.mf">Midfielders</button>
+              <button data-role="df" aria-pressed="false" data-i18n="wall.df">Defence &amp; goal</button>
+            </div>
+          </div>
+          <div class="studio">
+            <div class="studio-row">
+              <button class="edit-wall" aria-pressed="false">
+                <svg
+                  width="17"
+                  height="17"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 2v20M2 12h20M8 6l4-4 4 4M8 18l4 4 4-4M6 8l-4 4 4 4M18 8l4 4-4 4" /></svg
+                ><span></span>
+              </button>
+              <button class="shuffle-wall" data-i18n="wall.shuffle">Shuffle</button>
+              <button class="undo-wall" disabled data-i18n="wall.undo">Undo</button>
+              <button class="reset-wall" data-i18n="wall.reset">Reset</button>
+            </div>
+            <div class="studio-options" hidden>
+              <select class="player-pick" data-i18n-aria-label="wall.choose"></select>
+              <label
+                ><span data-i18n="wall.scale">Size</span
+                ><input type="range" min="65" max="150" value="100" class="size-wall"
+              /></label>
+              <label
+                ><span data-i18n="wall.angle">Tilt</span
+                ><input type="range" min="-24" max="24" value="0" class="angle-wall"
+              /></label>
+              <button class="layer-wall" data-i18n="wall.front">To front</button>
+            </div>
+          </div>
+          <div class="poster-grid"></div>
+          <dialog id="player-view" aria-labelledby="player-title">
+            <div class="wall-bar">
+              <span class="wall-index"></span>
+              <h3 id="player-title" aria-live="polite"></h3>
+              <button class="wall-zoom" data-i18n-aria-label="wall.zoom" aria-pressed="false">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="22"
+                  height="22"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  aria-hidden="true"
+                >
+                  <circle cx="10" cy="10" r="7" />
+                  <path d="M15 15l6 6M6 10h8" />
+                  <path class="plus" d="M10 6v8" />
+                </svg>
+              </button>
+              <button class="wall-close" data-i18n-aria-label="wall.close">×</button>
+            </div>
+            <div class="wall-stage">
+              <img alt="" draggable="false" />
+            </div>
+            <button class="wall-prev" data-i18n-aria-label="wall.prev">‹</button>
+            <button class="wall-next" data-i18n-aria-label="wall.next">›</button>
+            <div class="wall-credit">
+              <a class="wall-source" target="_blank" rel="noopener noreferrer"></a>
+              <a class="wall-license" target="_blank" rel="noopener noreferrer"></a>
+            </div>
+          </dialog>
         </div>
       </section>
       <div class="container madrid">
@@ -219,7 +299,8 @@
       <span>© Jack Yu</span><a href="mailto:yrhrealmadrid@163.com">yrhrealmadrid@163.com</a>
     </footer>
 
-    <script src="../js/main.js?v=orbit1"></script>
+    <script src="../js/main.js?v=space2"></script>
     <script src="../js/explore.js?v=orbit1"></script>
+    <script src="../js/wall.js?v=space2"></script>
   </body>
 </html>
