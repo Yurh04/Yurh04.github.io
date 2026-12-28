@@ -130,6 +130,7 @@
   });
 
   const hero = document.querySelector(".summit,.vista");
+  if (!hero) return;
   const motion = matchMedia("(prefers-reduced-motion: no-preference) and (pointer:fine)");
   // A small vector overlay reacts only to pointer input. No idle render loop.
   const sky = document.createElementNS("http://www.w3.org/2000/svg", "svg");

@@ -50,7 +50,7 @@ const TRANSLATIONS = {
     "title.travel": "Travel | Jack Yu",
     "travel.city.beijing": "Beijing",
     "travel.viewer.close": "Close",
-    "travel.legend": "Beijing → Destinations",
+    "travel.legend": "Photo areas · dashed lines show sequence",
     "football.loading.standings": "Loading standings...",
     "football.loading.latest": "Loading latest match...",
     "football.loading.history": "Loading match history...",
@@ -81,7 +81,7 @@ const TRANSLATIONS = {
     "index.explore": "Explore",
     "index.devlog": "Building AI products and Mac apps.",
     "index.football": "Real Madrid, match days and midfield play.",
-    "index.travel": "An interactive map of my trips from Beijing.",
+    "index.travel": "My travel photos and the places I took them.",
     "about.hero.title": "Hi, I’m Jack",
     "about.hero.body": "I’m an independent developer studying software engineering at Beihang University. I build Mac apps, work on AI for football and follow autonomous driving.",
     "about.contact": "Email me",
@@ -176,7 +176,7 @@ const TRANSLATIONS = {
     "football.ritual.body":
       "Weekend matchdays are for early line-up checks, tactical notes, and a late-night highlight replay. Hala Madrid y nada más.",
     "travel.hero.title": "Travel Gallery",
-    "travel.hero.subtitle": "From Beijing to the world. Open a stop to explore its photos and story.",
+    "travel.hero.subtitle": "Browse my travel journals and photo albums by year.",
   },
   zh: {
     "wall.edit": "布置空间",
@@ -229,7 +229,7 @@ const TRANSLATIONS = {
     "title.travel": "旅行 | Jack Yu",
     "travel.city.beijing": "北京",
     "travel.viewer.close": "关闭",
-    "travel.legend": "北京 → 目的地",
+    "travel.legend": "拍摄区域 · 虚线表示拍摄顺序",
     "football.loading.standings": "积分榜加载中...",
     "football.loading.latest": "最近比赛加载中...",
     "football.loading.history": "比赛记录加载中...",
@@ -259,7 +259,7 @@ const TRANSLATIONS = {
     "index.explore": "探索",
     "index.devlog": "做 AI 产品和 Mac 应用时的思考。",
     "index.football": "皇马的比赛日与我的中场视角。",
-    "index.travel": "从北京出发，在地图上回看旅途。",
+    "index.travel": "沿着照片的拍摄顺序，在地图上重走旅途。",
     "about.hero.title": "你好，我是 Jack",
     "about.hero.body": "我在北航读软件工程，也是一名个人开发者。平时做 Mac 工具，和队友一起开发 AI 足球平台，也关注自动驾驶。",
     "about.contact": "给我写信",
@@ -348,7 +348,7 @@ const TRANSLATIONS = {
     "football.ritual.body":
       "周末比赛日，就是早早看首发、记战术细节，再在深夜把集锦回放一遍。Hala Madrid y nada más。",
     "travel.hero.title": "旅行相册",
-    "travel.hero.subtitle": "从北京出发，按年份回看旅程。点开一站，看看沿途风景。",
+    "travel.hero.subtitle": "按年份翻看旅行记录和相册，点开一站看看沿途风景。",
   },
 };
 

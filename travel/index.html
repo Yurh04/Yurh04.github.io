@@ -4,16 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Travel | Jack Yu</title>
-    <meta name="description" content="Explore my trips from Beijing on an interactive map." />
+    <meta name="description" content="Explore my travel journals and photo albums by year." />
     <link rel="icon" href="../assets/peak.svg" type="image/svg+xml" />
     <script src="../js/theme-init.js"></script>
-    <link rel="stylesheet" href="../css/style.css?v=orbit1" />
+    <link rel="stylesheet" href="../css/style.css?v=journal2" />
     <link
       rel="stylesheet"
       href="../assets/leaflet/leaflet.css"
       integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
       crossorigin=""
     />
+    <link rel="stylesheet" href="../css/travel.css?v=atlas8" />
   </head>
   <body data-title-key="title.travel">
     <header>
@@ -87,451 +88,389 @@
     </header>
 
     <main>
-      <section class="vista vista-travel">
-        <div class="wrap">
-          <div class="location"><i></i>Travel journal</div>
-          <h1><span data-i18n="travel.hero.title">Travel Gallery</span><b aria-hidden="true">.</b></h1>
-          <p class="bio" data-i18n="travel.hero.subtitle">
-            From Beijing to the world. Open a stop to explore its photos and story.
-          </p>
-          <div class="flight-controls">
-            <button id="prev-city">←</button>
-            <a id="open-city" aria-live="polite"><strong></strong><span></span></a>
-            <button id="next-city">→</button>
-          </div>
-        </div>
-        <div class="orbit">
-          <svg viewBox="0 0 500 200" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0 160 Q250 -80 500 140" />
-            <path d="M0 160 Q250 -80 500 140" class="comet" pathLength="100" />
-          </svg>
-        </div>
-      </section>
-      <section class="container atlas">
+      <section class="atlas">
         <div class="trip-intro">
-          <h2 data-i18n="travel.map">Route map</h2>
+          <div class="atlas-heading"><h1 data-i18n="travel.map">Travel map</h1><span id="summary"></span></div>
           <div class="travel-tools">
-            <button id="toggle-map" aria-controls="map-panel" aria-expanded="true"></button
-            ><button id="reset-map" data-i18n="travel.reset" hidden>All trips</button>
-          </div>
-        </div>
-        <div class="map-wrap" id="map-panel">
-          <div id="travel-map"></div>
-          <div class="map-legend">Beijing → Destinations</div>
-        </div>
-        <section id="trip-detail" hidden tabindex="-1">
-          <div class="trip-pager">
-            <span id="trip-detail-year"></span><button id="prev-trip">←</button
-            ><button id="next-trip">→</button>
-          </div>
-          <h2 id="trip-detail-title"></h2>
-          <p id="trip-detail-route"></p>
-          <div class="stops"></div>
-          <article id="station" aria-live="polite">
-            <div id="gallery"></div>
-            <div class="place-copy">
-              <div id="stop-index"></div>
-              <h3 id="place-title"></h3>
-              <p id="place-note"></p>
-              <a id="external-map" target="_blank" rel="noopener noreferrer"></a>
-              <details id="photo-info">
-                <summary></summary>
-                <ol></ol>
-              </details>
+            <div id="region-filter" role="group">
+              <button value="" aria-pressed="true">All</button>
+              <button value="domestic" aria-pressed="false">Domestic</button>
+              <button value="international" aria-pressed="false">International</button>
             </div>
-          </article>
-        </section>
-        <dialog id="trip-viewer" aria-labelledby="photo-caption">
-          <button id="close-viewer" type="button">×</button>
-          <button id="prev-photo" type="button">←</button>
-          <img alt="" /><button id="next-photo" type="button">→</button>
-          <div aria-live="polite">
-            <p id="photo-caption"></p>
-            <p id="photo-credit"></p>
+            <div class="year-picker">
+              <button id="year-filter" aria-expanded="false" aria-controls="years">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>
+                <span></span>
+                <svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+              </button>
+              <div id="years" hidden></div>
+            </div>
+            <button id="toggle-map" aria-controls="map-panel">
+              <svg class="grid-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              <svg class="map-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg>
+              <span></span>
+            </button>
           </div>
-        </dialog>
-        <div class="archive-bar">
-          <h2 id="trip-count"></h2>
-          <select id="year-filter"></select>
         </div>
-        <div class="travel-grid">
-          <button
-            type="button"
-            aria-pressed="false"
-            class="travel-card"
-            data-country="Vietnam"
-            data-zh="越南"
-            data-year="2026.10"
-            data-route="Ho Chi Minh City,10.77556,106.70194;Nha Trang,12.24111,109.19111"
-            data-names="胡志明市 芽庄"
-            data-note-en="In October 2026, I visited Ho Chi Minh City and Nha Trang. Two waterfronts frame this trip, the skyline along the Saigon River and the long curve of the beach at Nha Trang Bay."
-            data-note-zh="2026 年 10 月，我去了越南的胡志明市和芽庄。一站是西贡河畔的城市天际线，一站是沿着芽庄湾铺开的长滩。"
-          >
-            <img data-src="../assets/travel/nha-trang-1-small.webp" loading="lazy" alt="" />
-            <span class="overlay"><strong>Vietnam</strong><span>2026.10</span></span>
-          </button>
-          <button
-            type="button"
-            aria-pressed="false"
-            class="travel-card"
-            data-country="South Korea"
-            data-zh="韩国"
-            data-year="2025"
-            data-route="Seoul,37.5665,126.978"
-            data-names="首尔"
-            data-note-en="The Han River divides Seoul into northern and southern banks. Follow the bends west toward the coast."
-            data-note-zh="汉江穿过首尔，把城市分成南北两岸。沿着河道向西看，能看到首尔与海岸之间的距离。"
-          >
-            <img data-src="../assets/travel/seoul-1-small.webp" loading="lazy" alt="" /><span class="overlay"
-              ><strong>South Korea</strong><span>2025</span></span
-            >
-          </button>
-          <button
-            type="button"
-            aria-pressed="false"
-            class="travel-card"
-            data-country="Singapore"
-            data-zh="新加坡"
-            data-year="2025"
-            data-route="Singapore,1.3521,103.8198"
-            data-names="新加坡"
-            data-note-en="Twelve years after my first entry for Singapore, the same island appears in my journal again."
-            data-note-zh="时隔十二年，再次把新加坡标在地图上。两次行程落在同一座岛上，分别是 2013 年和 2025 年。"
-          >
-            <img data-src="../assets/travel/singapore-1-small.webp" loading="lazy" alt="" /><span
-              class="overlay"
-              ><strong>Singapore</strong><span>2025</span></span
-            >
-          </button>
-          <button
-            type="button"
-            aria-pressed="false"
-            class="travel-card"
-            data-country="Spain"
-            data-zh="西班牙"
-            data-year="2024.07–08"
-            data-route="Madrid,40.4168,-3.7038;Toledo,39.8628,-4.0273;Mallorca,39.6953,3.0176"
-            data-names="马德里 托莱多 马略卡岛"
-            data-note-en="Back in Madrid six years later. The route heads south to Toledo, then east across the Mediterranean to Mallorca."
-            data-note-zh="六年后重返马德里。这次的路线先向南到托莱多，再向东跨过地中海，到达马略卡岛。"
-          >
-            <img data-src="../assets/travel/madrid-1-small.webp" loading="lazy" alt="" /><span class="overlay"
-              ><strong>Spain</strong><span>2024.07–08</span></span
-            >
-          </button>
-          <button
-            type="button"
-            aria-pressed="false"
-            class="travel-card"
-            data-country="Portugal"
-            data-zh="葡萄牙"
-            data-year="2024.07–08"
-            data-route="Porto,41.1579,-8.6291;Coimbra,40.2033,-8.4103;Lisbon,38.7223,-9.1393"
-            data-names="波尔图 科英布拉 里斯本"
-            data-note-en="Three rivers mark this southbound route. The Douro runs through Porto, the Mondego through Coimbra, and the Tagus opens out at Lisbon."
-            data-note-zh="从北往南，三座城市串起三条河。波尔图在杜罗河畔，科英布拉沿蒙德古河展开，最后到达特茹河口的里斯本。"
-          >
-            <img data-src="../assets/travel/porto-1-small.webp" loading="lazy" alt="" /><span class="overlay"
-              ><strong>Portugal</strong><span>2024.07–08</span></span
-            >
-          </button>
-          <button
-            type="button"
-            aria-pressed="false"
-            class="travel-card"
-            data-country="Qatar"
-            data-zh="卡塔尔"
-            data-year="2024"
-            data-route="Doha,25.2854,51.531"
-            data-names="多哈"
-            data-note-en="Doha curves around a bay. To the southeast lies Abu Dhabi, another stop in my 2024 journal."
-            data-note-zh="多哈沿海湾展开。从这里往东南看，同一年记录的另一站是阿布扎比。"
-          >
-            <img data-src="../assets/travel/doha-1-small.webp" loading="lazy" alt="" /><span class="overlay"
-              ><strong>Qatar</strong><span>2024</span></span
-            >
-          </button>
-          <button
-            type="button"
-            aria-pressed="false"
-            class="travel-card"
-            data-country="UAE"
-            data-zh="阿联酋"
-            data-year="2024"
-            data-route="Abu Dhabi,24.4539,54.3773"
-            data-names="阿布扎比"
-            data-note-en="Islands and channels shape Abu Dhabi’s coast. Zoom out to see how it sits across the Gulf from Doha."
-            data-note-zh="阿布扎比的海岸由岛屿和水道组成。缩小地图，可以把它和多哈放在同一片海湾里看。"
-          >
-            <img data-src="../assets/travel/abu-dhabi-1-small.webp" loading="lazy" alt="" /><span
-              class="overlay"
-              ><strong>UAE</strong><span>2024</span></span
-            >
-          </button>
-          <button
-            type="button"
-            aria-pressed="false"
-            class="travel-card"
-            data-country="Austria"
-            data-zh="奥地利"
-            data-year="2023.07–08"
-            data-route="Vienna,48.2082,16.3738;Salzburg,47.8095,13.0550"
-            data-names="维也纳 萨尔茨堡"
-            data-note-en="From Vienna on the Danube, the route runs west across Austria to Salzburg near the German border."
-            data-note-zh="从多瑙河畔的维也纳一路向西，到靠近德国边境的萨尔茨堡。两站之间是奥地利从东到西的一段横切面。"
-          >
-            <img data-src="../assets/travel/vienna-1-small.webp" loading="lazy" alt="" /><span class="overlay"
-              ><strong>Austria</strong><span>2023.07–08</span></span
-            >
-          </button>
-          <button
-            type="button"
-            aria-pressed="false"
-            class="travel-card"
-            data-country="Germany"
-            data-zh="德国"
-            data-year="2023.07–08"
-            data-route="Berchtesgaden,47.6320,13.0006;Munich,48.1351,11.5820;Heidelberg,49.3988,8.6724;Frankfurt,50.1109,8.6821;Dortmund,51.5136,7.4653;Cologne,50.9375,6.9603;Aachen,50.7753,6.0839"
-            data-names="贝希特斯加登 慕尼黑 海德堡 法兰克福 多特蒙德 科隆 亚琛"
-            data-note-en="Seven stops from the Alpine foothills to Aachen. The route heads north through Munich, Heidelberg and Frankfurt, then turns southwest from Dortmund through Cologne."
-            data-note-zh="七站从阿尔卑斯山脚开始，经慕尼黑、海德堡和法兰克福北上，再从多特蒙德折往科隆，最后到达西部边境的亚琛。"
-          >
-            <img data-src="../assets/travel/berchtesgaden-1-small.webp" loading="lazy" alt="" /><span
-              class="overlay"
-              ><strong>Germany</strong><span>2023.07–08</span></span
-            >
-          </button>
-          <button
-            type="button"
-            aria-pressed="false"
-            class="travel-card"
-            data-country="Netherlands"
-            data-zh="荷兰"
-            data-year="2023.07–08"
-            data-route="Amsterdam,52.3676,4.9041"
-            data-names="阿姆斯特丹"
-            data-note-en="This entry centers on Amsterdam. The canals form a series of rings around the old city."
-            data-note-zh="这趟记录集中在阿姆斯特丹。放大市中心，可以看到一圈圈向外展开的运河。"
-          >
-            <img data-src="../assets/travel/amsterdam-1-small.webp" loading="lazy" alt="" /><span
-              class="overlay"
-              ><strong>Netherlands</strong><span>2023.07–08</span></span
-            >
-          </button>
-          <button
-            type="button"
-            aria-pressed="false"
-            class="travel-card"
-            data-country="Belgium"
-            data-zh="比利时"
-            data-year="2023.07–08"
-            data-route="Brussels,50.8503,4.3517"
-            data-names="布鲁塞尔"
-            data-note-en="Brussels sits south of Amsterdam. Both capitals appear in my summer 2023 journal."
-            data-note-zh="布鲁塞尔在阿姆斯特丹以南。两座首都都出现在 2023 年夏天的路线里。"
-          >
-            <img data-src="../assets/travel/brussels-1-small.webp" loading="lazy" alt="" /><span
-              class="overlay"
-              ><strong>Belgium</strong><span>2023.07–08</span></span
-            >
-          </button>
-          <button
-            type="button"
-            aria-pressed="false"
-            class="travel-card"
-            data-country="United Kingdom"
-            data-zh="英国"
-            data-year="2019"
-            data-route="Hastings,50.85500,0.58333;Brighton,50.82083,-0.13750;London,51.5074,-0.1278;Oxford,51.75194,-1.25778;Cambridge,52.20500,0.12250"
-            data-names="黑斯廷斯 布莱顿 伦敦 牛津 剑桥"
-            data-note-en="Along the south coast of England from Hastings to Brighton, then north to London. The last two stops were Oxford and Cambridge, from college spires to the banks of the Cam."
-            data-note-zh="沿英格兰南岸从黑斯廷斯到布莱顿，随后北上伦敦。最后两站是牛津和剑桥，一座以学院尖塔闻名，一座沿康河展开。"
-          >
-            <img data-src="../assets/travel/hastings-1-small.webp" loading="lazy" alt="" /><span
-              class="overlay"
-              ><strong>United Kingdom</strong><span>2019</span></span
-            >
-          </button>
-          <button
-            type="button"
-            aria-pressed="false"
-            class="travel-card"
-            data-country="Italy"
-            data-zh="意大利"
-            data-year="2019"
-            data-route="Rome,41.9028,12.4964;Florence,43.7696,11.2558;Milan,45.4642,9.1900;Venice,45.4408,12.3155"
-            data-names="罗马 佛罗伦萨 米兰 威尼斯"
-            data-note-en="From Rome to Florence and northwest to Milan, then east across northern Italy to the Venetian Lagoon."
-            data-note-zh="从罗马到佛罗伦萨，再往西北到米兰。最后向东穿过意大利北部，在威尼斯的潟湖边结束这段行程。"
-          >
-            <img data-src="../assets/travel/rome-1-small.webp" loading="lazy" alt="" /><span class="overlay"
-              ><strong>Italy</strong><span>2019</span></span
-            >
-          </button>
-          <button
-            type="button"
-            aria-pressed="false"
-            class="travel-card"
-            data-country="Switzerland"
-            data-zh="瑞士"
-            data-year="2019"
-            data-route="Bern,46.9480,7.4474;Geneva,46.2044,6.1432;Spiez,46.6885,7.6796;Interlaken,46.6863,7.8632;Lauterbrunnen,46.5950,7.90745;Lucerne,47.0502,8.3093"
-            data-names="伯尔尼 日内瓦 士必士 因特拉肯 劳特布伦嫩 卢塞恩"
-            data-note-en="From Bern to Geneva and back east to Spiez on Lake Thun. The route continues through Interlaken into the Lauterbrunnen Valley and ends in Lucerne."
-            data-note-zh="从伯尔尼到日内瓦，折回图恩湖畔的士必士。经因特拉肯进入劳特布伦嫩山谷，最后一站是卢塞恩。"
-          >
-            <img data-src="../assets/travel/bern-1-small.webp" loading="lazy" alt="" /><span class="overlay"
-              ><strong>Switzerland</strong><span>2019</span></span
-            >
-          </button>
-          <button
-            type="button"
-            aria-pressed="false"
-            class="travel-card"
-            data-country="France"
-            data-zh="法国"
-            data-year="2018"
-            data-route="Paris,48.8566,2.3522"
-            data-names="巴黎"
-            data-note-en="The Seine splits around islands in central Paris. Its direction of flow gives the Left and Right Banks their names."
-            data-note-zh="塞纳河穿城而过，在巴黎市中心分出几座河心岛。左右岸的叫法也来自这条河。"
-          >
-            <img data-src="../assets/travel/paris-1-small.webp" loading="lazy" alt="" /><span class="overlay"
-              ><strong>France</strong><span>2018</span></span
-            >
-          </button>
-          <button
-            type="button"
-            aria-pressed="false"
-            class="travel-card"
-            data-country="Spain"
-            data-zh="西班牙"
-            data-year="2018"
-            data-route="Barcelona,41.38278,2.17694;Valencia,39.47000,-0.37639;Granada,37.175,-3.6;Madrid,40.4168,-3.7038;Seville,37.38861,-5.99500;Ronda,36.73722,-5.16472"
-            data-names="巴塞罗那 瓦伦西亚 格拉纳达 马德里 塞维利亚 龙达"
-            data-note-en="From Barcelona and Valencia on the Mediterranean to the hills of Granada, then north to Madrid and south again to Seville and the gorge at Ronda."
-            data-note-zh="从地中海边的巴塞罗那和瓦伦西亚，到格拉纳达的山城。接着北上马德里，再往南到塞维利亚，最后一站是峡谷两侧的龙达。"
-          >
-            <img data-src="../assets/travel/barcelona-1-small.webp" loading="lazy" alt="" /><span
-              class="overlay"
-              ><strong>Spain</strong><span>2018</span></span
-            >
-          </button>
-          <button
-            type="button"
-            aria-pressed="false"
-            class="travel-card"
-            data-country="United States"
-            data-zh="美国"
-            data-year="2016"
-            data-route="San Francisco,37.77750,-122.41639;Los Angeles,34.050,-118.250;San Diego,32.71500,-117.16250;Stanford,37.42750,-122.17028;Santa Barbara,34.417,-119.700"
-            data-names="旧金山 洛杉矶 圣地亚哥 斯坦福 圣巴巴拉"
-            data-note-en="Five California stops, from San Francisco to Los Angeles and San Diego, back to the Bay Area at Stanford, then on to Santa Barbara."
-            data-note-zh="加州五站，从旧金山到洛杉矶和圣地亚哥，随后回到湾区的斯坦福，再到圣巴巴拉。"
-          >
-            <img data-src="../assets/travel/san-francisco-1-small.webp" loading="lazy" alt="" /><span
-              class="overlay"
-              ><strong>United States</strong><span>2016</span></span
-            >
-          </button>
-          <button
-            type="button"
-            aria-pressed="false"
-            class="travel-card"
-            data-country="Taiwan"
-            data-zh="台湾"
-            data-year="2015"
-            data-route="Taipei,25.033,121.5654;Kaohsiung,22.61500,120.29750;Kenting,21.98,120.797"
-            data-names="台北 高雄 垦丁"
-            data-note-en="South from the Taipei basin to the harbor of Kaohsiung, then on to Kenting at the tip of the Hengchun Peninsula."
-            data-note-zh="从北部的台北一路向南，到高雄的港湾，再到恒春半岛南端的垦丁。"
-          >
-            <img data-src="../assets/travel/taipei-1-small.webp" loading="lazy" alt="" /><span class="overlay"
-              ><strong>Taiwan</strong><span>2015</span></span
-            >
-          </button>
-          <button
-            type="button"
-            aria-pressed="false"
-            class="travel-card"
-            data-country="Japan"
-            data-zh="日本"
-            data-year="2014"
-            data-route="Tokyo,35.6762,139.6503;Osaka,34.69389,135.50222"
-            data-names="东京 大阪"
-            data-note-en="From Tokyo to Osaka, two busy crossings stand out. Crowds stream across Shibuya, while the lights of Dotonbori reflect in the canal below Ebisu Bridge."
-            data-note-zh="从东京到大阪，两座城市里最热闹的路口各有模样。一边是涩谷交叉路口的人潮，另一边是道顿堀运河上的霓虹倒影。"
-          >
-            <img data-src="../assets/travel/tokyo-1-small.webp" loading="lazy" alt="" /><span class="overlay"
-              ><strong>Japan</strong><span>2014</span></span
-            >
-          </button>
-          <button
-            type="button"
-            aria-pressed="false"
-            class="travel-card"
-            data-country="Singapore"
-            data-zh="新加坡"
-            data-year="2013"
-            data-route="Singapore,1.3521,103.8198"
-            data-names="新加坡"
-            data-note-en="In 2013 I visited Singapore and Bintan, two islands north of the equator on opposite sides of the Singapore Strait."
-            data-note-zh="2013 年去了新加坡和民丹岛。两站都在赤道以北，隔着新加坡海峡。"
-          >
-            <img data-src="../assets/travel/singapore-3-small.webp" loading="lazy" alt="" /><span
-              class="overlay"
-              ><strong>Singapore</strong><span>2013</span></span
-            >
-          </button>
-          <button
-            type="button"
-            aria-pressed="false"
-            class="travel-card"
-            data-country="Indonesia"
-            data-zh="印度尼西亚"
-            data-year="2013"
-            data-route="Bintan,1.07667,104.50028"
-            data-names="民丹岛"
-            data-note-en="Bintan was my stop in Indonesia in 2013, across the water from Singapore, which I visited the same year."
-            data-note-zh="2013 年的印度尼西亚之旅在民丹岛，和同年去的新加坡隔海相望。"
-          >
-            <img data-src="../assets/travel/bintan-1-small.webp" loading="lazy" alt="" /><span class="overlay"
-              ><strong>Indonesia</strong><span>2013</span></span
-            >
-          </button>
-          <button
-            type="button"
-            aria-pressed="false"
-            class="travel-card"
-            data-country="Thailand"
-            data-zh="泰国"
-            data-year="2012"
-            data-route="Phuket,7.89000,98.39833"
-            data-names="普吉岛"
-            data-note-en="My 2012 trip to Thailand was on Phuket. Its west coast runs from Nai Yang Beach down to Kata Noi and the headland of Promthep Cape."
-            data-note-zh="2012 年的泰国之旅在普吉岛。沿着岛的西岸，从奈扬海滩到小卡塔，再往南就是伸向安达曼海的神仙半岛。"
-          >
-            <img data-src="../assets/travel/phuket-1-small.webp" loading="lazy" alt="" /><span class="overlay"
-              ><strong>Thailand</strong><span>2012</span></span
-            >
-          </button>
-          <button
-            type="button"
-            aria-pressed="false"
-            class="travel-card"
-            data-country="Hong Kong"
-            data-zh="香港"
-            data-year="2010"
-            data-route="Hong Kong,22.3193,114.1694"
-            data-names="香港"
-            data-note-en="The earliest entry in this album. Victoria Harbour separates Hong Kong Island from the Kowloon Peninsula."
-            data-note-zh="这是相册里年份最早的一站。维多利亚港把香港岛和九龙半岛分隔开来。"
-          >
-            <img data-src="../assets/travel/hong-kong-1-small.webp" loading="lazy" alt="" /><span
-              class="overlay"
-              ><strong>Hong Kong</strong><span>2010</span></span
-            >
-          </button>
+        <div class="travel-browser">
+          <div class="map-wrap" id="map-panel">
+            <div id="travel-map"></div>
+            <div class="map-actions">
+              <button id="reset-map"></button>
+              <button id="pin-view" hidden></button>
+              <button id="street-view" aria-pressed="false"></button>
+            </div>
+            <button id="street-status" aria-live="polite" hidden></button>
+            <button id="locate" hidden></button>
+            <button id="expand-map" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></svg>
+            </button>
+            <div class="map-legend"></div>
+          </div>
+          <div id="journal-panel">
+            <button id="back-trips" hidden></button>
+            <section id="trip-detail" hidden tabindex="-1">
+              <div class="trip-pager">
+                <button id="return-to-map"></button>
+                <span id="trip-detail-year"></span><button id="prev-trip">←</button
+                ><button id="next-trip">→</button>
+              </div>
+              <h2 id="trip-detail-title"></h2>
+              <p id="trip-detail-route"></p>
+              <div class="stops"></div>
+              <article id="station" aria-live="polite">
+                <div class="station-cover">
+                  <button id="open-cover"><img alt="" /><span></span></button>
+                  <button id="cover-left">‹</button><button id="cover-right">›</button>
+                </div>
+                <div id="gallery"></div>
+                <div class="place-copy">
+                  <div id="stop-index"></div>
+                  <h3 id="place-title"></h3>
+                  <p id="place-note"></p>
+                  <p id="place-history"></p>
+                  <a id="reading" target="_blank" rel="noopener noreferrer" hidden></a>
+                  <a id="external-map" target="_blank" rel="noopener noreferrer"></a>
+                  <details id="photo-info">
+                    <summary></summary>
+                    <ol></ol>
+                  </details>
+                </div>
+              </article>
+            </section>
+            <dialog id="trip-viewer" aria-labelledby="photo-caption">
+              <button id="close-viewer" type="button">×</button>
+              <button id="prev-photo" type="button">←</button>
+              <img alt="" /><button id="next-photo" type="button">→</button>
+              <div aria-live="polite">
+                <p id="photo-caption"></p>
+                <p id="photo-credit"></p>
+              </div>
+            </dialog>
+            <div class="archive-bar">
+              <label class="place-search">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+                <input type="search" id="place-search" autocomplete="off" />
+              </label>
+              <h2 id="trip-count"></h2>
+            </div>
+            <div id="matches" hidden></div>
+            <div class="travel-grid">
+              <button type="button" aria-pressed="false" class="travel-card"
+                data-trip="26100" data-region="international" data-country="Vietnam" data-zh="越南" data-year="2026.10"
+                data-route="Ho Chi Minh City,10.8,106.7;Nha Trang,12.2,109.2" data-names="胡志明市 芽庄">
+                <img data-src="../assets/journeys/2610-nha-trang-1-sm.webp" loading="lazy" alt="" />
+                <span class="overlay"><strong>Vietnam</strong><span>2026.10</span></span>
+              </button>
+              <button type="button" aria-pressed="false" class="travel-card"
+                data-trip="26051" data-region="domestic" data-country="Dalian" data-zh="大连" data-year="2026.05"
+                data-route="Dalian,38.9,121.6" data-names="大连">
+                <img data-src="../assets/journeys/2605-dalian-1-sm.webp" loading="lazy" alt="" />
+                <span class="overlay"><strong>Dalian</strong><span>2026.05</span></span>
+              </button>
+              <button type="button" aria-pressed="false" class="travel-card"
+                data-trip="26022" data-region="domestic" data-country="Shenyang" data-zh="沈阳" data-year="2026.02"
+                data-route="Shenyang,41.8,123.4" data-names="沈阳">
+                <img data-src="../assets/journeys/2602-shenyang-1-sm.webp" loading="lazy" alt="" />
+                <span class="overlay"><strong>Shenyang</strong><span>2026.02</span></span>
+              </button>
+              <button type="button" aria-pressed="false" class="travel-card"
+                data-trip="25123" data-region="domestic" data-country="Suzhou" data-zh="苏州" data-year="2025.12"
+                data-route="Suzhou,31.3,120.8" data-names="苏州">
+                <img data-src="../assets/journeys/2512-suzhou-1-sm.webp" loading="lazy" alt="" />
+                <span class="overlay"><strong>Suzhou</strong><span>2025.12</span></span>
+              </button>
+              <button type="button" aria-pressed="false" class="travel-card"
+                data-trip="25104" data-region="international" data-country="South Korea" data-zh="韩国" data-year="2025.10"
+                data-route="Busan,35.2,129.2;Seoul,37.6,127.0" data-names="釜山 首尔">
+                <img data-src="../assets/journeys/2510-busan-view-1-sm.webp" loading="lazy" alt="" />
+                <span class="overlay"><strong>South Korea</strong><span>2025.10</span></span>
+              </button>
+              <button type="button" aria-pressed="false" class="travel-card"
+                data-trip="25085" data-region="domestic" data-country="Guangxi" data-zh="广西" data-year="2025.08"
+                data-route="Nanning,22.8,108.3;Beihai,21.4,109.1" data-names="南宁 北海">
+                <img data-src="../assets/journeys/2508-beihai-1-sm.webp" loading="lazy" alt="" />
+                <span class="overlay"><strong>Guangxi</strong><span>2025.08</span></span>
+              </button>
+              <button type="button" aria-pressed="false" class="travel-card"
+                data-trip="25016" data-region="international" data-country="Singapore" data-zh="新加坡" data-year="2025.01"
+                data-route="Singapore,1.3,103.8" data-names="新加坡">
+                <img data-src="../assets/journeys/2501-singapore-1-sm.webp" loading="lazy" alt="" />
+                <span class="overlay"><strong>Singapore</strong><span>2025.01</span></span>
+              </button>
+              <button type="button" aria-pressed="false" class="travel-card"
+                data-trip="24107" data-region="domestic" data-country="Harbin" data-zh="哈尔滨" data-year="2024.10"
+                data-route="Harbin,45.8,126.6" data-names="哈尔滨">
+                <img data-src="../assets/journeys/2410-harbin-view-1-sm.webp" loading="lazy" alt="" />
+                <span class="overlay"><strong>Harbin</strong><span>2024.10</span></span>
+              </button>
+              <button type="button" aria-pressed="false" class="travel-card"
+                data-trip="24088" data-region="international" data-country="Spain, Portugal &amp; Qatar" data-zh="西班牙、葡萄牙与卡塔尔" data-year="2024.08"
+                data-route="Madrid,40.4,-3.7;Toledo,39.9,-4.0;Mallorca,39.5,2.7;Porto,41.1,-8.6;Coimbra,40.2,-8.4;Lisbon,38.7,-9.1;Doha,25.3,51.5" data-names="马德里 托莱多 马略卡 波尔图 科英布拉 里斯本 多哈">
+                <img data-src="../assets/journeys/2408-porto-1-sm.webp" loading="lazy" alt="" />
+                <span class="overlay"><strong>Spain, Portugal &amp; Qatar</strong><span>2024.08</span></span>
+              </button>
+              <button type="button" aria-pressed="false" class="travel-card"
+                data-trip="24059" data-region="domestic" data-country="Shandong" data-zh="山东" data-year="2024.05"
+                data-route="Weifang,36.8,119.2;Weihai,37.5,122.2" data-names="潍坊 威海">
+                <img data-src="../assets/journeys/2405-weihai-view-1-sm.webp" loading="lazy" alt="" />
+                <span class="overlay"><strong>Shandong</strong><span>2024.05</span></span>
+              </button>
+              <button type="button" aria-pressed="false" class="travel-card"
+                data-trip="240110" data-region="domestic" data-country="Pearl River Delta" data-zh="珠三角" data-year="2024.01"
+                data-route="Shenzhen,22.5,114.1;Hong Kong,22.3,114.2" data-names="深圳 香港">
+                <img data-src="../assets/journeys/2401-hong-kong-4-sm.webp" loading="lazy" alt="" />
+                <span class="overlay"><strong>Pearl River Delta</strong><span>2024.01</span></span>
+              </button>
+              <button type="button" aria-pressed="false" class="travel-card"
+                data-trip="231011" data-region="domestic" data-country="Hubei" data-zh="湖北" data-year="2023.10"
+                data-route="Wuhan,30.5,114.4;Yichang,30.7,111.3;Xiangyang,32.0,112.2" data-names="武汉 宜昌 襄阳">
+                <img data-src="../assets/journeys/2310-yichang-1-sm.webp" loading="lazy" alt="" />
+                <span class="overlay"><strong>Hubei</strong><span>2023.10</span></span>
+              </button>
+              <button type="button" aria-pressed="false" class="travel-card"
+                data-trip="230712" data-region="international" data-country="Central Europe &amp; Benelux" data-zh="奥地利、德国、比利时与荷兰" data-year="2023.07–08"
+                data-route="Vienna,48.2,16.4;Salzburg,47.8,13.0;Munich,48.2,11.6;Heidelberg,49.4,8.7;Frankfurt,50.1,8.7;Dortmund,51.5,7.5;Cologne,50.9,7.0;Aachen,50.8,6.1;Brussels,50.8,4.4;Amsterdam,52.4,4.9" data-names="维也纳 萨尔茨堡 慕尼黑 海德堡 法兰克福 多特蒙德 科隆 亚琛 布鲁塞尔 阿姆斯特丹">
+                <img data-src="../assets/journeys/2307-amsterdam-1-sm.webp" loading="lazy" alt="" />
+                <span class="overlay"><strong>Central Europe &amp; Benelux</strong><span>2023.07–08</span></span>
+              </button>
+              <button type="button" aria-pressed="false" class="travel-card"
+                data-trip="230713" data-region="domestic" data-country="Shanghai" data-zh="上海" data-year="2023.07"
+                data-route="Shanghai,31.2,121.5" data-names="上海">
+                <img data-src="../assets/journeys/2307-shanghai-1-sm.webp" loading="lazy" alt="" />
+                <span class="overlay"><strong>Shanghai</strong><span>2023.07</span></span>
+              </button>
+              <button type="button" aria-pressed="false" class="travel-card"
+                data-trip="230414" data-region="domestic" data-country="Jiangxi" data-zh="江西" data-year="2023.04–05"
+                data-route="Lushan,29.6,116.0;Wuyuan,29.3,117.9;Nanchang,28.7,115.9" data-names="庐山 婺源 南昌">
+                <img data-src="../assets/journeys/2304-lushan-1-sm.webp" loading="lazy" alt="" />
+                <span class="overlay"><strong>Jiangxi</strong><span>2023.04–05</span></span>
+              </button>
+              <button type="button" aria-pressed="false" class="travel-card"
+                data-trip="230215" data-region="domestic" data-country="Guangdong &amp; Hong Kong" data-zh="广东与香港" data-year="2023.02"
+                data-route="Guangzhou,23.1,113.3;Hong Kong,22.3,114.2;Shenzhen,22.5,114.0" data-names="广州 香港 深圳">
+                <img data-src="../assets/journeys/2302-hong-kong-1-sm.webp" loading="lazy" alt="" />
+                <span class="overlay"><strong>Guangdong &amp; Hong Kong</strong><span>2023.02</span></span>
+              </button>
+              <button
+                type="button"
+                aria-pressed="false"
+                class="travel-card"
+                data-region="international" data-country="United Kingdom"
+                data-zh="英国"
+                data-year="2019"
+                data-route="Hastings,50.85500,0.58333;Brighton,50.82083,-0.13750;London,51.5074,-0.1278;Oxford,51.75194,-1.25778;Cambridge,52.20500,0.12250"
+                data-names="黑斯廷斯 布莱顿 伦敦 牛津 剑桥"
+                data-note-en="Along the south coast of England from Hastings to Brighton, then north to London. The last two stops were Oxford and Cambridge, from college spires to the banks of the Cam."
+                data-note-zh="沿英格兰南岸从黑斯廷斯到布莱顿，随后北上伦敦。最后两站是牛津和剑桥，一座以学院尖塔闻名，一座沿康河展开。"
+              >
+                <img data-src="../assets/travel/hastings-1-small.webp" loading="lazy" alt="" /><span
+                  class="overlay"
+                  ><strong>United Kingdom</strong><span>2019</span></span
+                >
+              </button>
+              <button
+                type="button"
+                aria-pressed="false"
+                class="travel-card"
+                data-region="international" data-country="Italy"
+                data-zh="意大利"
+                data-year="2019"
+                data-route="Rome,41.9028,12.4964;Florence,43.7696,11.2558;Milan,45.4642,9.1900;Venice,45.4408,12.3155"
+                data-names="罗马 佛罗伦萨 米兰 威尼斯"
+                data-note-en="From Rome to Florence and northwest to Milan, then east across northern Italy to the Venetian Lagoon."
+                data-note-zh="从罗马到佛罗伦萨，再往西北到米兰。最后向东穿过意大利北部，在威尼斯的潟湖边结束这段行程。"
+              >
+                <img data-src="../assets/travel/rome-1-small.webp" loading="lazy" alt="" /><span class="overlay"
+                  ><strong>Italy</strong><span>2019</span></span
+                >
+              </button>
+              <button
+                type="button"
+                aria-pressed="false"
+                class="travel-card"
+                data-region="international" data-country="Switzerland"
+                data-zh="瑞士"
+                data-year="2019"
+                data-route="Bern,46.9480,7.4474;Geneva,46.2044,6.1432;Spiez,46.6885,7.6796;Interlaken,46.6863,7.8632;Lauterbrunnen,46.5950,7.90745;Lucerne,47.0502,8.3093"
+                data-names="伯尔尼 日内瓦 士必士 因特拉肯 劳特布伦嫩 卢塞恩"
+                data-note-en="From Bern to Geneva and back east to Spiez on Lake Thun. The route continues through Interlaken into the Lauterbrunnen Valley and ends in Lucerne."
+                data-note-zh="从伯尔尼到日内瓦，折回图恩湖畔的士必士。经因特拉肯进入劳特布伦嫩山谷，最后一站是卢塞恩。"
+              >
+                <img data-src="../assets/travel/bern-1-small.webp" loading="lazy" alt="" /><span class="overlay"
+                  ><strong>Switzerland</strong><span>2019</span></span
+                >
+              </button>
+              <button
+                type="button"
+                aria-pressed="false"
+                class="travel-card"
+                data-region="international" data-country="France"
+                data-zh="法国"
+                data-year="2018"
+                data-route="Paris,48.8566,2.3522"
+                data-names="巴黎"
+                data-note-en="The Seine splits around islands in central Paris. Its direction of flow gives the Left and Right Banks their names."
+                data-note-zh="塞纳河穿城而过，在巴黎市中心分出几座河心岛。左右岸的叫法也来自这条河。"
+              >
+                <img data-src="../assets/travel/paris-1-small.webp" loading="lazy" alt="" /><span class="overlay"
+                  ><strong>France</strong><span>2018</span></span
+                >
+              </button>
+              <button
+                type="button"
+                aria-pressed="false"
+                class="travel-card"
+                data-region="international" data-country="Spain"
+                data-zh="西班牙"
+                data-year="2018"
+                data-route="Barcelona,41.38278,2.17694;Valencia,39.47000,-0.37639;Granada,37.175,-3.6;Madrid,40.4168,-3.7038;Seville,37.38861,-5.99500;Ronda,36.73722,-5.16472"
+                data-names="巴塞罗那 瓦伦西亚 格拉纳达 马德里 塞维利亚 龙达"
+                data-note-en="From Barcelona and Valencia on the Mediterranean to the hills of Granada, then north to Madrid and south again to Seville and the gorge at Ronda."
+                data-note-zh="从地中海边的巴塞罗那和瓦伦西亚，到格拉纳达的山城。接着北上马德里，再往南到塞维利亚，最后一站是峡谷两侧的龙达。"
+              >
+                <img data-src="../assets/travel/barcelona-1-small.webp" loading="lazy" alt="" /><span
+                  class="overlay"
+                  ><strong>Spain</strong><span>2018</span></span
+                >
+              </button>
+              <button
+                type="button"
+                aria-pressed="false"
+                class="travel-card"
+                data-region="international" data-country="United States"
+                data-zh="美国"
+                data-year="2016"
+                data-route="San Francisco,37.77750,-122.41639;Los Angeles,34.050,-118.250;San Diego,32.71500,-117.16250;Stanford,37.42750,-122.17028;Santa Barbara,34.417,-119.700"
+                data-names="旧金山 洛杉矶 圣地亚哥 斯坦福 圣巴巴拉"
+                data-note-en="Five California stops, from San Francisco to Los Angeles and San Diego, back to the Bay Area at Stanford, then on to Santa Barbara."
+                data-note-zh="加州五站，从旧金山到洛杉矶和圣地亚哥，随后回到湾区的斯坦福，再到圣巴巴拉。"
+              >
+                <img data-src="../assets/travel/san-francisco-1-small.webp" loading="lazy" alt="" /><span
+                  class="overlay"
+                  ><strong>United States</strong><span>2016</span></span
+                >
+              </button>
+              <button
+                type="button"
+                aria-pressed="false"
+                class="travel-card"
+                data-region="domestic" data-country="Taiwan"
+                data-zh="台湾"
+                data-year="2015"
+                data-route="Taipei,25.033,121.5654;Kaohsiung,22.61500,120.29750;Kenting,21.98,120.797"
+                data-names="台北 高雄 垦丁"
+                data-note-en="South from the Taipei basin to the harbor of Kaohsiung, then on to Kenting at the tip of the Hengchun Peninsula."
+                data-note-zh="从北部的台北一路向南，到高雄的港湾，再到恒春半岛南端的垦丁。"
+              >
+                <img data-src="../assets/travel/taipei-1-small.webp" loading="lazy" alt="" /><span class="overlay"
+                  ><strong>Taiwan</strong><span>2015</span></span
+                >
+              </button>
+              <button
+                type="button"
+                aria-pressed="false"
+                class="travel-card"
+                data-region="international" data-country="Japan"
+                data-zh="日本"
+                data-year="2014"
+                data-route="Tokyo,35.6762,139.6503;Osaka,34.69389,135.50222"
+                data-names="东京 大阪"
+                data-note-en="From Tokyo to Osaka, two busy crossings stand out. Crowds stream across Shibuya, while the lights of Dotonbori reflect in the canal below Ebisu Bridge."
+                data-note-zh="从东京到大阪，两座城市里最热闹的路口各有模样。一边是涩谷交叉路口的人潮，另一边是道顿堀运河上的霓虹倒影。"
+              >
+                <img data-src="../assets/travel/tokyo-1-small.webp" loading="lazy" alt="" /><span class="overlay"
+                  ><strong>Japan</strong><span>2014</span></span
+                >
+              </button>
+              <button
+                type="button"
+                aria-pressed="false"
+                class="travel-card"
+                data-region="international" data-country="Singapore"
+                data-zh="新加坡"
+                data-year="2013"
+                data-route="Singapore,1.3521,103.8198"
+                data-names="新加坡"
+                data-note-en="In 2013 I visited Singapore and Bintan, two islands north of the equator on opposite sides of the Singapore Strait."
+                data-note-zh="2013 年去了新加坡和民丹岛。两站都在赤道以北，隔着新加坡海峡。"
+              >
+                <img data-src="../assets/travel/singapore-3-small.webp" loading="lazy" alt="" /><span
+                  class="overlay"
+                  ><strong>Singapore</strong><span>2013</span></span
+                >
+              </button>
+              <button
+                type="button"
+                aria-pressed="false"
+                class="travel-card"
+                data-region="international" data-country="Indonesia"
+                data-zh="印度尼西亚"
+                data-year="2013"
+                data-route="Bintan,1.07667,104.50028"
+                data-names="民丹岛"
+                data-note-en="Bintan was my stop in Indonesia in 2013, across the water from Singapore, which I visited the same year."
+                data-note-zh="2013 年的印度尼西亚之旅在民丹岛，和同年去的新加坡隔海相望。"
+              >
+                <img data-src="../assets/travel/bintan-1-small.webp" loading="lazy" alt="" /><span class="overlay"
+                  ><strong>Indonesia</strong><span>2013</span></span
+                >
+              </button>
+              <button
+                type="button"
+                aria-pressed="false"
+                class="travel-card"
+                data-region="international" data-country="Thailand"
+                data-zh="泰国"
+                data-year="2012"
+                data-route="Phuket,7.89000,98.39833"
+                data-names="普吉岛"
+                data-note-en="My 2012 trip to Thailand was on Phuket. Its west coast runs from Nai Yang Beach down to Kata Noi and the headland of Promthep Cape."
+                data-note-zh="2012 年的泰国之旅在普吉岛。沿着岛的西岸，从奈扬海滩到小卡塔，再往南就是伸向安达曼海的神仙半岛。"
+              >
+                <img data-src="../assets/travel/phuket-1-small.webp" loading="lazy" alt="" /><span class="overlay"
+                  ><strong>Thailand</strong><span>2012</span></span
+                >
+              </button>
+              <button
+                type="button"
+                aria-pressed="false"
+                class="travel-card"
+                data-region="domestic" data-country="Hong Kong"
+                data-zh="香港"
+                data-year="2010"
+                data-route="Hong Kong,22.3193,114.1694"
+                data-names="香港"
+                data-note-en="The earliest entry in this album. Victoria Harbour separates Hong Kong Island from the Kowloon Peninsula."
+                data-note-zh="这是相册里年份最早的一站。维多利亚港把香港岛和九龙半岛分隔开来。"
+              >
+                <img data-src="../assets/travel/hong-kong-1-small.webp" loading="lazy" alt="" /><span
+                  class="overlay"
+                  ><strong>Hong Kong</strong><span>2010</span></span
+                >
+              </button>
+            </div>
+          </div>
         </div>
       </section>
     </main>
@@ -544,9 +483,11 @@
       integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
       crossorigin=""
     ></script>
-    <script src="../js/main.js?v=orbit1"></script>
+    <script src="../js/main.js?v=atlas8"></script>
     <script src="../js/places.js"></script>
-    <script src="../js/travel.js?v=orbit1"></script>
-    <script src="../js/explore.js?v=orbit1"></script>
+    <script src="../js/journeys.js?v=scenery1"></script>
+    <script src="../js/travel-notes.js?v=5"></script>
+    <script src="../js/travel.js?v=atlas8"></script>
+    <script src="../js/explore.js?v=atlas6"></script>
   </body>
 </html>
