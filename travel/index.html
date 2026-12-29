@@ -14,7 +14,7 @@
       integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
       crossorigin=""
     />
-    <link rel="stylesheet" href="../css/travel.css?v=atlas8" />
+    <link rel="stylesheet" href="../css/travel.css?v=atlas9" />
   </head>
   <body data-title-key="title.travel">
     <header>
@@ -90,7 +90,13 @@
     <main>
       <section class="atlas">
         <div class="trip-intro">
-          <div class="atlas-heading"><h1 data-i18n="travel.map">Travel map</h1><span id="summary"></span></div>
+          <div class="atlas-heading">
+            <svg class="atlas-mark" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65">
+              <circle cx="20" cy="20" r="17"/><ellipse cx="20" cy="20" rx="8" ry="17"/>
+              <path d="M3 20h34M6 10q14 7 28 0M6 30q14-7 28 0"/>
+              <circle cx="32" cy="9" r="4.4" stroke="var(--paper)" stroke-width="2" fill="#f16936"/>
+            </svg>
+            <h1 data-i18n="travel.map">Travel map</h1><span id="summary"></span></div>
           <div class="travel-tools">
             <div id="region-filter" role="group">
               <button value="" aria-pressed="true">All</button>
@@ -179,7 +185,7 @@
               <button type="button" aria-pressed="false" class="travel-card"
                 data-trip="26100" data-region="international" data-country="Vietnam" data-zh="越南" data-year="2026.10"
                 data-route="Ho Chi Minh City,10.8,106.7;Nha Trang,12.2,109.2" data-names="胡志明市 芽庄">
-                <img data-src="../assets/journeys/2610-nha-trang-1-sm.webp" loading="lazy" alt="" />
+                <img data-src="../assets/journeys/2610-nha-trang-1.webp" loading="lazy" alt="" />
                 <span class="overlay"><strong>Vietnam</strong><span>2026.10</span></span>
               </button>
               <button type="button" aria-pressed="false" class="travel-card"
@@ -487,7 +493,7 @@
     <script src="../js/places.js"></script>
     <script src="../js/journeys.js?v=scenery1"></script>
     <script src="../js/travel-notes.js?v=5"></script>
-    <script src="../js/travel.js?v=atlas8"></script>
+    <script src="../js/travel.js?v=atlas9"></script>
     <script src="../js/explore.js?v=atlas6"></script>
   </body>
 </html>

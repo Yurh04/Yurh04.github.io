@@ -21,12 +21,16 @@ if (mapContainer && window.L) {
   let outline;
   let visited = new Set();
   function highlightCountries(list) {
-    visited = new Set(list.flatMap(({card}) => {
+    const next = new Set(list.flatMap(({card}) => {
       const { country, region } = card.dataset;
       if (region === "domestic") return country === "Taiwan" ? ["Taiwan"] : ["China"];
       return countryGroups[country] || [country];
     }));
-    outline?.setStyle(outline.options.style);
+    if (outline) outline.eachLayer(country => {
+      const name = country.feature.properties.name;
+      if (visited.has(name) !== next.has(name)) country.setStyle(countryStyle(next.has(name)));
+    });
+    visited = next;
   }
 
   const travelCards = Array.from(document.querySelectorAll(".travel-card"));
@@ -41,6 +45,34 @@ if (mapContainer && window.L) {
   map.createPane("countries");
   map.getPane("countries").style.zIndex = 180;
   map.getPane("countries").style.pointerEvents = "none";
+  // Wheel pans emit moveend every frame. Reuse the padded canvas until
+  // the viewport reaches its edge, without deferring zoom or resize updates.
+  const OutlineCanvas = L.Canvas.extend({
+    getEvents() {
+      const events = L.Canvas.prototype.getEvents.call(this);
+      const redraw = events.moveend;
+      events.moveend = function (event) {
+        const bounds = map.getPixelBounds();
+        const zoom = map.getZoom();
+        if (this.bufferZoom === zoom && this.buffer?.contains(bounds)) return;
+        redraw.call(this, event);
+        this.bufferZoom = zoom;
+        this.buffer = bounds.pad(this.options.padding - 0.01);
+      };
+      const reset = events.viewreset;
+      events.viewreset = function (event) {
+        this.buffer = null;
+        reset.call(this, event);
+      };
+      return events;
+    },
+  });
+  const countryStyle = seen => ({
+    color: seen ? "#88beb6" : "#537c88",
+    weight: seen ? 1 : 0.65,
+    fillColor: seen ? "#a5d7c8" : "#386171",
+    fillOpacity: 1,
+  });
   let outlineRequested = false;
   function loadOutline() {
     if (outlineRequested) return;
@@ -52,16 +84,8 @@ if (mapContainer && window.L) {
           pane: "countries",
           interactive: false,
           attribution: "Natural Earth",
-          style: (feature) => {
-            const name = (feature.properties && feature.properties.name) || "";
-            const isVisited = visited.has(name);
-            return {
-              color: isVisited ? "#6bad97" : "#c1d1c9",
-              weight: isVisited ? 1.2 : 0.6,
-              fillColor: isVisited ? "#b5debc" : "#f1f1e9",
-              fillOpacity: 1,
-            };
-          },
+          renderer: new OutlineCanvas({pane: "countries", padding: 0.2}),
+          style: feature => countryStyle(visited.has(feature.properties.name)),
         }).addTo(map);
       })
       .catch(() => {
@@ -97,6 +121,7 @@ if (mapContainer && window.L) {
     (entries) => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
+        entry.target.decoding = "async";
         entry.target.src = entry.target.dataset.src;
         covers.unobserve(entry.target);
       }
@@ -299,7 +324,7 @@ if (mapContainer && window.L) {
   const mobile = () => matchMedia("(max-width: 850px)").matches;
   const inPhotos = () => selected && !selected.archive && (photoMode || selected.route.length === 1);
   const fit = (points, maxZoom = 10) => map.fitBounds(points, {
-    paddingTopLeft: [46, 108], paddingBottomRight: [46, 56], maxZoom, animate: false,
+    paddingTopLeft: [mobile() ? 42 : 64, 108], paddingBottomRight: [mobile() ? 42 : 64, 72], maxZoom, animate: false,
   });
 
   // Pixel deltas from a trackpad pan the map. Pinch and wheel notches zoom at the pointer.
@@ -409,19 +434,28 @@ if (mapContainer && window.L) {
     L.popup({ maxWidth: 240, autoPanPaddingTopLeft: [15, 60] }).setLatLng(point).setContent(list).openOn(map);
   }
   // Only regroup at the end of a zoom. Leaflet moves the existing DOM during pans.
+  let lastLayout;
   function paintMarkers() {
     if (mapPanel.hidden || !entries.length) return;
-    markers.clearLayers();
     const groups = [];
-    const size = mobile() ? 46 : 58;
+    const size = mobile() ? 46 : 60;
     const ordered = selected && !inPhotos()
       ? [entries[station], ...entries.filter(e => e.index !== station)] : entries;
     for (const e of ordered) {
       const p = map.project(e.point);
-      const match = groups.find(g => Math.abs(g.p.x-p.x) < size+10 && Math.abs(g.p.y-p.y) < size+18);
+      const match = groups.find(g => Math.abs(g.p.x-p.x) < size+10 && Math.abs(g.p.y-p.y) < size+32);
       if (match) match.items.push(e);
       else groups.push({ p, items: [e] });
     }
+    // Leaflet already moves pins as the zoom changes. Only replace their
+    // DOM when clustering, captions or the active station actually change.
+    const layout = [size, station, map.getZoom() < 3, ...groups.map(g =>
+      g.items.map(e => e.id).join(","))].join("|");
+    if (lastLayout === layout) return;
+    lastLayout = layout;
+    markers.clearLayers();
+    const area = entry => entry.point[1] < -30 ? local("California", "加州")
+      : entry.point[1] < 35 ? local("Europe", "欧洲") : local("Asia", "亚洲");
     for (const {items} of groups) {
       const active = items.find(e => e.trip === selected && e.index === station);
       const first = active || items[0];
@@ -446,13 +480,13 @@ if (mapContainer && window.L) {
         map.closePopup();
         map.setView(items[0].point, Math.min(map.getZoom()+2, 15));
       });
-      const regionName = first.point[1] < -30 ? local("California", "加利福尼亚")
-        : first.point[1] < 35 ? local("Europe", "欧洲") : local("Asia", "亚洲");
+      const regionName = area(first);
+      const repeated = groups.some(g => g.items !== items && g.items.length > 1 && area(g.items[0]) === regionName);
       const clustered = !selected && items.length > 1;
-      const captionName = clustered && region === "domestic"
+      const captionName = clustered && (region === "domestic" || (groups.length <= 6 && repeated))
         ? first.label + (items.every(e => e.label === first.label) ? "" : local(" + more", "等"))
         : clustered && groups.length <= 6 && map.getZoom() < 3
-          ? regionName + (mobile() ? "" : " · " + label)
+          ? regionName
           : active && !inPhotos() ? first.label : label;
       if ((!inPhotos() && (groups.length < 13 || active)) || groups.length === 1)
         marker.bindTooltip(inPhotos() ? stopName(currentStop()) : captionName, {
@@ -476,6 +510,7 @@ if (mapContainer && window.L) {
     updateToggle();
     map.closePopup();
     layer.clearLayers();
+    lastLayout = null;
     entries = [];
     if (mapPanel.hidden) return;
     loadOutline();
@@ -497,6 +532,7 @@ if (mapContainer && window.L) {
         label: (selected ? (index+1) + " · " : "") + stopName(point),
       }));
     }
+    entries.forEach((entry, id) => { entry.id = id; });
     if (!keep) recenter();
     clearTimeout(markerTimer);
     syncStreets();
@@ -626,6 +662,8 @@ if (mapContainer && window.L) {
     coverIndex = (i + count) % count;
     const image = $("#open-cover img");
     image.alt = caption(coverIndex);
+    image.decoding = "async";
+    image.style.background = 'center / cover url("' + thumb(selected, station, coverIndex) + '")';
     image.src = photoPath(coverIndex);
     $("#open-cover span").textContent = (coverIndex + 1) + " / " + count;
     $("#open-cover").setAttribute("aria-label", local("Enlarge ", "放大查看 ") + caption(coverIndex));
@@ -739,6 +777,7 @@ if (mapContainer && window.L) {
   function render(keep = false) {
     const list = visible();
     for (const trip of trips) {
+      trip.card.classList.toggle("wide-trip", trip === list[0] || (list.length % 2 === 0 && trip === list.at(-1)));
       trip.card.hidden = !list.includes(trip);
       trip.card.querySelector("strong").textContent = title(trip);
       const number = trip.photos.flat().length;
